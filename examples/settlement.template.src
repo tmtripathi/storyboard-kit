@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="gsap.min.js"></script>
+<script src="three.min.js"></script>
+<style>
+@font-face { font-family:Film; src:url(assets/font.ttf); font-weight:400; }
+@font-face { font-family:Film; src:url(assets/font-bold.ttf); font-weight:700; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:#040c1d; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; font-family:Film; color:#f5f9ff; background:#040c1d; }
+#gl { position:absolute; inset:0; width:1920px; height:1080px; }
+.clip { position:absolute; inset:0; overflow:hidden; }
+.head { position:absolute; left:110px; top:70px; z-index:3; }
+.kicker { font-size:28px; font-weight:700; letter-spacing:.2em; color:#4cc9f0; }
+h1 { font-size:72px; line-height:1.15; margin-top:6px; text-shadow:0 0 34px rgba(120,190,255,.6); }
+.tag { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; text-align:center; font-size:30px; font-weight:700;
+       background:rgba(8,24,52,.88); border:2px solid #4cc9f0; border-radius:14px; padding:8px 18px; }
+.tag small { display:block; font-size:28px; font-weight:400; color:#b6cbea; }
+.card { position:absolute; background:rgba(10,32,70,.92); border:3px solid #4cc9f0; border-radius:24px; padding:30px 34px; }
+.card h2 { font-size:40px; margin-bottom:16px; }
+.card p { font-size:30px; line-height:1.75; color:#d5e3fb; }
+.row { display:flex; justify-content:space-between; font-size:34px; line-height:2; border-bottom:2px solid #27457a; }
+.row b { font-variant-numeric:tabular-nums; }
+.bad { color:#ff6b78; }
+.caption { position:absolute; left:220px; right:220px; bottom:52px; text-align:center; font-size:32px; line-height:1.4; z-index:15;
+           background:rgba(3,10,24,.72); border-radius:14px; padding:8px 20px; }
+#brand { position:absolute; right:70px; top:48px; z-index:20; font-size:52px; font-weight:700; }
+#badge { position:absolute; right:50px; top:122px; z-index:20; font-size:28px; color:#ffd166; border:2px solid #ffd166; border-radius:20px; padding:2px 16px; background:#040c1d; }
+#progress { position:absolute; left:0; bottom:0; height:6px; width:1920px; background:#4cc9f0; z-index:20; transform-origin:left; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1920" data-height="1080">
+<canvas id="gl" width="1920" height="1080" data-layout-ignore></canvas>
+
+<section id="open" class="clip" __T_open__><div class="head" style="top:150px"><div class="kicker">SETTLEMENT OPERATIONS</div><h1 style="font-size:96px">Why do trades<br>fail to settle?</h1></div></section>
+<section id="pipe" class="clip" __T_pipe__><div class="head"><div class="kicker">THE JOURNEY OF A TRADE</div><h1>Four gates to settlement</h1></div></section>
+<section id="causes" class="clip" __T_causes__><div class="head"><div class="kicker">SHARE OF FAILED TRADES, ILLUSTRATIVE</div><h1>Where failures come from</h1></div></section>
+<section id="mismatch" class="clip" __T_mismatch__>
+  <div class="head"><div class="kicker" style="color:#ff6b78">CLIENT INSTRUCTION BREAK</div><h1>One field stops the trade</h1></div>
+  <div class="card a" style="left:150px; top:300px; width:700px"><h2>Our client instructs</h2>
+    <div class="row"><span>Quantity</span><b class="bad hot">10,000</b></div><div class="row"><span>Price</span><b>25.40</b></div><div class="row"><span>Settlement date</span><b>T+1</b></div><div class="row"><span>Account</span><b class="bad hot2">old details</b></div></div>
+  <div class="card a" style="left:1070px; top:300px; width:700px"><h2>Counterparty instructs</h2>
+    <div class="row"><span>Quantity</span><b class="bad hot">1,000</b></div><div class="row"><span>Price</span><b>25.40</b></div><div class="row"><span>Settlement date</span><b>T+1</b></div><div class="row"><span>Account</span><b>current details</b></div></div>
+  <div class="tag stamp" style="left:960px; top:790px; border-color:#ff4d5e; font-size:56px; color:#ff6b78">UNMATCHED</div>
+</section>
+<section id="detect" class="clip" __T_detect__>
+  <div class="head"><div class="kicker">REAL-TIME DETECTION</div><h1>Find the break before the cut-off</h1></div>
+  <div class="card a" style="left:110px; top:310px; width:760px"><h2>Signals we watch</h2><p>Unmatched status after trade date<br>Time left before market cut-off<br>Securities or cash not yet in place<br>Account details that differ from records<br>Clients or markets with repeat breaks</p></div>
+</section>
+<section id="decide" class="clip" __T_decide__>
+  <div class="head"><div class="kicker">RESOLUTION WORKFLOW</div><h1>Fix it, or ask the client?</h1></div>
+  <svg width="1920" height="1080" style="position:absolute;inset:0">
+    <path class="wire" d="M960 370 V420 H500 V460" fill="none" stroke="#06d6a0" stroke-width="7"/>
+    <path class="wire" d="M960 370 V420 H1420 V460" fill="none" stroke="#ffd166" stroke-width="7"/>
+  </svg>
+  <div class="tag a" style="left:960px; top:320px; font-size:36px">Break detected. Within our permissions?</div>
+  <div class="card a" style="left:110px; top:460px; width:780px; border-color:#06d6a0"><h2 style="color:#06d6a0">Yes: we fix it</h2><p>Repair our own formatting or booking error<br>Re-send a rejected message<br>Chase the counterparty to match<br>Move holdings between linked accounts<br>Partial settlement or borrowing, if pre-agreed</p></div>
+  <div class="card a" style="left:1030px; top:460px; width:780px; border-color:#ffd166"><h2 style="color:#ffd166">No: we go to the client</h2><p>Quantity, price or date differs<br>Instruction is missing<br>Cash funding is needed<br>Securities have not been delivered in<br>Account details need their confirmation</p></div>
+</section>
+<section id="advice" class="clip" __T_advice__><div class="head"><div class="kicker">WHAT WE ADVISE CLIENTS</div><h1>Five habits that prevent failures</h1></div></section>
+<section id="close" class="clip" __T_close__><div class="head" style="top:150px"><h1 style="font-size:96px">Prevent. Detect. Fix.</h1></div></section>
+
+<div id="captions"></div>
+<div id="brand">&#9670; BAT</div>
+<div id="badge">FICTIONAL, FOR ILLUSTRATION</div>
+<div id="progress"></div>
+__AUDIO__
+</div>
+<script>
+const D = __DATA__;
+const S = Object.fromEntries(D.scenes.map(s => [s.id, s]));
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => 1 - Math.pow(1 - clamp(v), 3);
+const tl = gsap.timeline({ paused: true });
+const make = (parent, cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; };
+
+D.scenes.forEach((s, i) => {
+  const q = "#" + s.id;
+  tl.fromTo(q + " .head", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .7, ease: "expo.out" }, s.start + (i ? .2 : 0));
+  if (document.querySelector(q + " .a")) tl.fromTo(q + " .a", { opacity: 0, rotationY: -55, z: -400, transformPerspective: 1200 }, { opacity: 1, rotationY: 0, z: 0, duration: .9, stagger: .45, ease: "power3.out" }, s.start + .8);
+  if (i < D.scenes.length - 1) tl.to(q, { opacity: 0, duration: .35 }, s.start + s.dur - .35);
+});
+D.voices.forEach(v => {
+  const c = make(document.getElementById("captions"), "caption", v.text); c.style.opacity = 0;
+  tl.set(c, { opacity: 1 }, v.start); tl.set(c, { opacity: 0 }, v.start + v.dur + .3);
+});
+{ const s = S.mismatch;
+  tl.fromTo("#mismatch .stamp", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: .35, ease: "power4.in" }, s.start + 4);
+  tl.fromTo("#mismatch .hot", { scale: 1 }, { scale: 1.5, duration: .35, yoyo: true, repeat: 5, immediateRender: false }, s.start + 2.4);
+  tl.fromTo("#mismatch .hot2", { scale: 1 }, { scale: 1.2, duration: .35, yoyo: true, repeat: 3, immediateRender: false }, s.start + 5.5);
+  tl.fromTo("#decide .wire", { strokeDasharray: 1100, strokeDashoffset: 1100 }, { strokeDashoffset: 0, duration: 1.2 }, S.decide.start + 1.2);
+}
+
+/* ---------- 3D ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1920, 1080, false);
+const camera = new THREE.PerspectiveCamera(45, 1920 / 1080, .1, 200);
+const world = () => {
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x040c1d); sc.fog = new THREE.Fog(0x040c1d, 18, 55);
+  sc.add(new THREE.HemisphereLight(0x9fc8ff, 0x10182c, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(5, 10, 7); sc.add(key);
+  const grid = new THREE.GridHelper(80, 60, 0x2b5ca8, 0x163159); grid.position.y = -1.2; sc.add(grid);
+  // light shafts
+  for (let i = 0; i < 6; i++) {
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(2.2, 18, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? 0x4cc9f0 : 0x7a6bff, transparent: true, opacity: .045, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+    beam.position.set(-15 + i * 6, 7, -12); beam.userData.beam = i; sc.add(beam);
+  }
+  return sc;
+};
+const mat = (color, glow = .25) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, roughness: .3, metalness: .45 });
+const mesh = (sc, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); sc.add(o); return o; };
+const tags = (id, list) => list.map(([html, color]) => { const d = make(document.getElementById(id), "tag", html); d.style.borderColor = color; return d; });
+const place = (tag, v, show) => { const p = v.clone().project(camera); tag.style.left = (p.x + 1) * 960 + "px"; tag.style.top = (1 - p.y) * 540 + "px"; tag.style.opacity = show; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const views = {};
+
+/* trades on a conveyor: one jams and the queue piles up, or everything flows */
+function conveyor(jam) {
+  const sc = world();
+  mesh(sc, new THREE.BoxGeometry(34, .25, 2.2), mat(0x14315e, .15), 0, -.55, 0);
+  const gate = mesh(sc, new THREE.TorusGeometry(2, .18, 20, 80), mat(jam ? 0x4cc9f0 : 0x06d6a0, 1.1), 5, .7, 0); gate.rotation.y = Math.PI / 2;
+  const cubes = Array.from({ length: 14 }, () => mesh(sc, new THREE.BoxGeometry(1, 1, 1), mat(0x4cc9f0, .35)));
+  return { sc, draw(u) {
+    camera.position.set(-6 + u * .35, 4.6, 12.5); camera.lookAt(1, .4, 0);
+    const stop = 2.6; let queued = 0;
+    cubes.forEach((c, i) => {
+      let x = -10 - i * 2.4 + u * 3.2 + (jam ? 0 : 14);
+      const stuck = jam && u > 4 && i >= 4;
+      if (stuck) { const slot = stop - queued * 1.15; queued++; x = Math.min(x, slot); }
+      if (!jam) x = ((x + 16) % 33.6 + 33.6) % 33.6 - 16;
+      c.position.set(x, i === 4 && jam && u > 4 ? .15 + .12 * Math.abs(Math.sin(u * 9)) : .1, 0);
+      const col = jam && u > 4 && i === 4 ? 0xff4d5e : stuck ? 0xffb347 : x > 5 ? 0x06d6a0 : 0x4cc9f0;
+      c.material.color.setHex(col); c.material.emissive.setHex(col); c.rotation.y = jam && stuck ? 0 : u * .6 + i;
+    });
+    gate.rotation.x = u;
+  } };
+}
+views.open = conveyor(true);
+views.close = conveyor(false);
+
+{ /* four gates with a travelling trade */
+  const sc = world(), names = [["1 Instruction<small>what, when, where</small>", "#4cc9f0"], ["2 Matching<small>both sides agree</small>", "#8ea8ff"], ["3 Positioning<small>securities and cash ready</small>", "#ffd166"], ["4 Settlement<small>exchange completes</small>", "#06d6a0"]];
+  const xs = [-9, -3, 3, 9];
+  xs.forEach((x, i) => { mesh(sc, new THREE.CylinderGeometry(1.8, 2.1, .5, 48), mat(0x18386d, .2), x, -.8, 0);
+    const ring = mesh(sc, new THREE.TorusGeometry(1.5, .1, 16, 64), mat(new THREE.Color(names[i][1]).getHex(), 1), x, .8, 0); ring.rotation.y = Math.PI / 2; });
+  mesh(sc, new THREE.BoxGeometry(18, .08, .2), mat(0x4cc9f0, .7), 0, -.4, 0);
+  const trade = mesh(sc, new THREE.IcosahedronGeometry(.62, 0), mat(0xffffff, .5));
+  const lab = tags("pipe", names);
+  views.pipe = { sc, draw(u, s) {
+    const p = clamp((u - 1.5) / (s.dur - 3.5)), x = -11 + p * 22;
+    camera.position.set(x * .08 - 2, 7, 23); camera.lookAt(x * .08, .2, 0);
+    trade.position.set(x, .8 + .15 * Math.sin(u * 4), 0); trade.rotation.set(u, u * 1.4, 0);
+    xs.forEach((gx, i) => place(lab[i], V(gx, 3.1, 0), ease((u - .9 - i * .5) / .5)));
+  } };
+}
+
+{ /* 3D bar chart with orbiting camera */
+  const sc = world(), data = [["Late or missing<br>instruction", 28, 0xffb347], ["Details do<br>not match", 24, 0xffb347], ["Securities<br>short", 19, 0x4cc9f0], ["Cash or credit<br>shortfall", 12, 0x4cc9f0], ["Outdated<br>account details", 11, 0xffb347], ["Other", 6, 0x6a7fa8]];
+  const bars = data.map((d, i) => mesh(sc, new THREE.BoxGeometry(1.7, 1, 1.7), mat(d[2], .35), -8.25 + i * 3.3, 0, 0));
+  const vals = tags("causes", data.map(d => ["", "#f5f9ff"])), names = tags("causes", data.map(d => [d[0], "#27457a"]));
+  const note = make(document.getElementById("causes"), "tag", "Amber = starts with the client instruction: 63%"); note.style.cssText += "left:960px; top:262px; border-color:#ffb347";
+  views.causes = { sc, draw(u, s) {
+    const a = -.35 + .7 * clamp(u / s.dur);
+    camera.position.set(Math.sin(a) * 21, 8, Math.cos(a) * 21); camera.lookAt(0, 2, 0);
+    bars.forEach((b, i) => { const g = ease((u - .8 - i * .35) / 1.2), h = Math.max(.02, data[i][1] * .2 * g); b.scale.y = h; b.position.y = -1.2 + h / 2;
+      vals[i].textContent = Math.round(data[i][1] * g) + "%";
+      place(vals[i], V(b.position.x, -1.2 + h + .7, 0), g); place(names[i], V(b.position.x, -1.2 - (i % 2) * .75, 2.6), ease((u - .5 - i * .2) / .5)); });
+    note.style.opacity = ease((u - 4.5) / .6);
+  } };
+}
+
+{ /* radar dome with breaks lighting up as the sweep passes */
+  const sc = world(), g = new THREE.Group(); g.position.set(4.6, -.6, 0); sc.add(g);
+  [1.5, 3, 4.5].forEach(r => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .035, 8, 120), mat(0x4cc9f0, .9)); t.rotation.x = Math.PI / 2; g.add(t); });
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(4.5, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x4cc9f0, wireframe: true, transparent: true, opacity: .13 })));
+  const sweep = new THREE.Mesh(new THREE.CircleGeometry(4.5, 40, 0, .7), new THREE.MeshBasicMaterial({ color: 0x06d6a0, transparent: true, opacity: .4, side: THREE.DoubleSide }));
+  const pivot = new THREE.Group(); sweep.rotation.x = -Math.PI / 2; pivot.add(sweep); g.add(pivot);
+  const blips = [[.8, 3.6], [2.3, 2.2], [3.7, 4], [5.2, 2.9]].map(([a, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.22, 24, 16), mat(0xff4d5e, 1.2)); m.position.set(Math.cos(a) * r, .25, -Math.sin(a) * r); m.userData.a = a; g.add(m); return m; });
+  views.detect = { sc, draw(u) {
+    camera.position.set(-1.5 + Math.sin(u * .2), 9, 13); camera.lookAt(0, 0, 0);
+    const a = u * 1.7; pivot.rotation.y = a;
+    blips.forEach(b => { const since = ((a + .35 - b.userData.a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); const seen = a + .35 > b.userData.a;
+      b.visible = seen; b.scale.setScalar(1 + 1.8 * Math.exp(-since * 2)); });
+  } };
+}
+
+{ /* five advice cards turning in 3D */
+  const sc = world(), items = [["Instruct on<br>trade date", "#4cc9f0"], ["Keep account<br>details current", "#8ea8ff"], ["Fund cash and<br>securities early", "#ffd166"], ["Agree standing<br>permissions", "#06d6a0"], ["Answer queries<br>quickly", "#ff8fa3"]];
+  const slabs = items.map((it, i) => mesh(sc, new THREE.BoxGeometry(2.9, 3.6, .35), mat(new THREE.Color(it[1]).getHex(), .12), -7 + i * 3.5, 1.3, 0));
+  const lab = tags("advice", items.map((it, i) => [`<span style="font-size:52px">${i + 1}</span><br>${it[0]}`, it[1]]));
+  views.advice = { sc, draw(u) {
+    camera.position.set(Math.sin(u * .25) * 2, 2.5, 17); camera.lookAt(0, 1, 0);
+    slabs.forEach((b, i) => { const g = ease((u - .8 - i * .9) / 1); b.rotation.y = (1 - g) * Math.PI * 1.5; b.position.y = 1.3 - (1 - g) * 5;
+      place(lab[i], V(b.position.x, b.position.y, .4), clamp((g - .8) * 5)); });
+  } };
+}
+{ /* quiet backdrops for the flat scenes */
+  for (const id of ["mismatch", "decide"]) {
+    const sc = world(), shards = Array.from({ length: 70 }, (_, i) => mesh(sc, new THREE.OctahedronGeometry(.12 + (i % 5) * .05), mat(id === "mismatch" ? 0xff4d5e : 0x4cc9f0, .6), ((i * 7.3) % 30) - 15, ((i * 3.1) % 12) - 2, -((i * 5.7) % 14) - 9));
+    views[id] = { sc, draw(u) { camera.position.set(Math.sin(u * .2) * 1.5, 3, 13); camera.lookAt(0, 1.5, 0); shards.forEach((o, i) => o.rotation.set(u + i, u * .7 + i, 0)); } };
+  }
+}
+
+const draw = t => {
+  let s = D.scenes.findLast(x => t >= x.start) || D.scenes[0];
+  const view = views[s.id], u = t - s.start;
+  view.sc.children.forEach(o => { if (o.userData.beam !== undefined) o.rotation.z = Math.sin(t * .4 + o.userData.beam) * .35; });
+  view.draw(u, s); camera.updateMatrixWorld();
+  view.draw(u, s); // second pass so projected labels use this frame's camera
+  renderer.render(view.sc, camera);
+  document.getElementById("gl").style.opacity = Math.min(1, s === D.scenes[0] ? 1 : u / .35, s === D.scenes.at(-1) ? 1 : (s.dur - u) / .35);
+};
+tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: D.total, ease: "none" }, 0);
+const clock = { t: 0 };
+tl.to(clock, { t: D.total, duration: D.total, ease: "none", onUpdate: () => draw(tl.time()) }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+draw(0);
+tl.seek(0);
+</script>
+</body>
+</html>

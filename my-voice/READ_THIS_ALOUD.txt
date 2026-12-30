@@ -1,0 +1,22 @@
+RECORDING YOUR VOICE
+
+How
+  1. Quiet room, door closed, microphone about a hand's width away.
+  2. Open Windows "Sound Recorder", press record, wait one second, then read.
+  3. Read the way you would present to colleagues. Do not "perform".
+  4. Save or copy the file into this folder and name it  me  (me.m4a or me.wav is fine).
+  5. Rebuild the film (commands are at the bottom).
+
+The engine copies your voice mainly from the FIRST 10 SECONDS, so make those your best.
+
+PART 1 (the important ten seconds)
+Good morning. Today I want to walk you through why some trades fail to settle,
+and what we can do, together with our clients, to stop that happening.
+
+PART 2 (extra material, for possible training later)
+A settlement instruction carries the security, the quantity, the price, the dates,
+and the standing settlement instructions. If one of those details does not match,
+the trade waits. We check the status through the day, chase the counterparty,
+and tell the client early. Would you rather find out at nine in the morning,
+or five minutes before the market cut-off? Exactly.
+

@@ -1,0 +1,20 @@
+{
+  "style": "corporate",
+  "brand": "BAT",
+  "badge": "Fictional, for illustration",
+  "lights": false,
+  "scenes": [
+    {"type": "title", "kicker": "EXAMPLE STORYBOARD", "title": "How an idea becomes a result", "sub": "Replace this with your own topic.",
+     "narration": [{"voice": "me", "tone": "warm", "text": "Good morning. Here is how one idea becomes a result."}]},
+    {"type": "flow", "kicker": "THE PROCESS", "title": "Four steps", "steps": ["Capture", "Shape", "Test", "Share"],
+     "narration": [{"voice": "bf_emma", "tone": "neutral", "text": "We capture it, shape it, test it, and share it."}]},
+    {"type": "bars", "kicker": "ILLUSTRATIVE", "title": "Ideas by team", "labels": ["Team A", "Team B", "Team C"], "values": [12, 19, 9], "highlight": "Team B",
+     "narration": [{"voice": "am_michael", "tone": "excited", "text": "Look at Team B! Nineteen ideas in one quarter!"}]},
+    {"type": "line", "kicker": "ILLUSTRATIVE", "title": "Ideas delivered", "labels": ["Q1", "Q2", "Q3", "Q4"], "values": [4, 7, 11, 16],
+     "narration": [{"voice": "bm_george", "tone": "confident", "text": "And delivery has grown in every quarter."}]},
+    {"type": "compare", "title": "Before and after", "left": {"heading": "Before", "rows": ["Ideas lost in email", "No owner"]}, "right": {"heading": "After", "rows": ["One shared board", "A named owner"]},
+     "narration": [{"voice": "af_heart", "tone": "calm", "text": "Nothing gets lost, and every idea has an owner."}]},
+    {"type": "points", "title": "What to do next", "items": ["Pick one idea", "Draw four frames", "Ask for feedback"],
+     "narration": [{"voice": "me", "tone": "confident", "text": "Pick one idea, draw four frames, and ask for feedback."}]}
+  ]
+}

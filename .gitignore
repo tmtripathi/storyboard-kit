@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.venv-expressive/
+.python/
+output/
+my-voice/*
+!my-voice/record.ps1
+!my-voice/READ_THIS_ALOUD.txt
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.ttf
+__pycache__/
+.hyperframes/
