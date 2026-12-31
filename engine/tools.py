@@ -3,7 +3,7 @@ import json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = ROOT / "kit.config.json"  # optional and local: {"browser": "...", "ffmpeg": "...", "node": "...", "python_voices": "..."}
+CONFIG = ROOT / "kit.config.json"  # optional and local: see kit.config.example.json
 SETTINGS = json.loads(CONFIG.read_text(encoding="utf-8-sig")) if CONFIG.exists() else {}
 CACHE = ROOT / "cache"
 HYPERFRAMES = ROOT / "node_modules/hyperframes/bin/hyperframes.mjs"
@@ -33,7 +33,7 @@ def browser():
 
 
 def kokoro_files():
-    for d in (ROOT / "models/kokoro", Path.home() / ".cache/hyperframes/tts"):
+    for d in (Path(SETTINGS.get("kokoro_models") or ROOT / "models/kokoro"), Path.home() / ".cache/hyperframes/tts"):
         for model, voices in ((d / "kokoro-v1.0.onnx", d / "voices-v1.0.bin"), (d / "models/kokoro-v1.0.onnx", d / "voices/voices-v1.0.bin")):
             if model.exists() and voices.exists():
                 return model, voices
@@ -43,7 +43,7 @@ def kokoro_files():
 def chatterbox_files():
     need = ("ve.safetensors", "t3_cfg.safetensors", "s3gen.safetensors", "tokenizer.json", "conds.pt")
     hub = Path(os.environ.get("HF_HOME", Path.home() / ".cache/huggingface")) / "hub/models--ResembleAI--chatterbox/snapshots"
-    for d in [ROOT / "models/chatterbox", *(hub.glob("*") if hub.exists() else [])]:
+    for d in [Path(SETTINGS.get("chatterbox_models") or ROOT / "models/chatterbox"), *(hub.glob("*") if hub.exists() else [])]:
         if all((d / f).exists() for f in need):
             return d
     return None
@@ -53,7 +53,7 @@ def env():
     """Tracking and update checks off, no model downloads, and HyperFrames' project history kept inside this folder."""
     e = dict(os.environ, DO_NOT_TRACK="1", HYPERFRAMES_NO_TELEMETRY="1", HYPERFRAMES_NO_UPDATE_CHECK="1",
              HYPERFRAMES_HISTORY_ROOT=str(CACHE / "history"), HYPERFRAMES_FONT_CACHE_DIR=str(CACHE / "fonts"),
-             HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1", TQDM_DISABLE="1",
+             HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1", TQDM_DISABLE="1", GRADIO_ANALYTICS_ENABLED="False",
              PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     if browser():
         e["HYPERFRAMES_BROWSER_PATH"] = str(browser())
@@ -91,6 +91,8 @@ def doctor():
     rows.append(("must", "Python 3.10+", sys.version.split()[0] if sys.version_info >= (3, 10) else None, "install Python 3.10 or newer"))
     rows.append(("must", "Node.js 22+", version(node, "--version") if node else None, "ask IT for Node.js 22 or newer"))
     rows.append(("must", "FFmpeg", version(ff, "-version") if ff else None, "ask IT for FFmpeg, or set \"ffmpeg\" in kit.config.json"))
+    x264 = ff and "libx264" in subprocess.run([ff, "-hide_banner", "-encoders"], capture_output=True, text=True, errors="replace").stdout
+    rows.append(("must", "FFmpeg can write MP4 (libx264)", "yes" if x264 else None, "ask for a \"full\" or \"essentials\" FFmpeg build: LGPL-only builds leave libx264 out"))
     rows.append(("must", "HyperFrames", "installed" if HYPERFRAMES.exists() else None, "run setup.ps1 (or: npm ci)"))
     rows.append(("must", "three.js", "installed" if (ROOT / "node_modules/three/build/three.module.js").exists() else None, "run setup.ps1 (or: npm ci)"))
     rows.append(("must", "Browser", str(browser()) if browser() else None, "Microsoft Edge is enough; or set \"browser\" in kit.config.json"))

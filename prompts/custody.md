@@ -1,16 +1,9 @@
-Make a narrated 1080p video, about 100 seconds, that explains securities custody. Design it yourself: I am comparing
-what different models produce, so do not open or copy anything in examples/.
+# Brief: custody explained
 
-TOOLS (run setup.ps1 first; you are in the storyboard-kit folder; install nothing large without asking)
-- Work only in output/custody.
-- HyperFrames, GSAP and three.js: node_modules
-- Expressive voices: .venv-expressive (Chatterbox; uses an NVIDIA card if setup ran with -Gpu)
-- Preset reference voices: .venv (Kokoro). See engine/build.py for how the two are used together.
-- My own voice: my-voice/me.m4a, for the opening and the close. If it is missing, use a preset voice and tell me.
-- HyperFrames skill guides, if useful: https://github.com/heygen-com/hyperframes (skills folder)
-- Set DO_NOT_TRACK=1 for every HyperFrames command.
+Make a narrated video, about 100 seconds, that explains securities custody. Follow CLAUDE.md and the storyboard skill.
+Use my own voice (`me`) for the opening and the close if there is a recording. If not, use a preset voice and tell me.
 
-CONTENT
+## Content
 The custodian is called BAT. It and every figure are fictional; say so on screen throughout.
 1. Hook: trillions in assets move around the world. Who keeps them safe?
 2. What custody is: safekeeping of financial assets for investors.
@@ -25,14 +18,13 @@ The custodian is called BAT. It and every figure are fictional; say so on screen
    BAT 9.4, 8.2, 8.6, 8, 8.4, 7.8. Peer average 7, 7, 8, 7.5, 6.5, 7.
 10. Close: custody is quiet work, and everything else depends on it.
 
-VOICES AND TONES
+## Voices and tones
 Mix at least three voices and vary the tone to suit each scene: calm for definitions, tense for the failure,
 excited for growth, quiet for the close.
 
-VISUALS
+## Visuals
 Make it as impressive as you can while staying readable and professional: animated charts, flow diagrams, at least
 two real 3D scenes, purposeful transitions. Captions match the narration.
 
-PROCESS
-Show me the scene list and narration first and wait for my OK. Then build, run the HyperFrames check, look at a
-frame from every scene, fix overlaps and clipped text, render, and tell me what you could not verify.
+## Process
+Show me the scene list and narration first and wait for my OK. Then build it, look at every scene, fix what you see, film it, and tell me what you could not verify.

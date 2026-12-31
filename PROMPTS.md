@@ -1,32 +1,34 @@
 # Prompts to copy
 
-**New storyboard**
-> Create storyboards/<name>.json about <topic> for <audience>. Style <style>. Length about <seconds> seconds.
-> Choose voices and tones that fit each scene. Show me the scene list and narration before building.
+Open this folder in Claude Code. Claude shows you the script and waits for your OK before making anything.
 
-**Choose voices and tones yourself**
-> Use me for the opening and close, bf_emma for the facts. Warm, then serious for the risks, then confident.
+**Explainer**
+> Make a 90-second explainer on <topic> for <audience>. They should remember one thing: <message>. Use only the facts in private/<file>.
 
-**Let Claude mix**
-> Pick the style, voices and tones that best suit this content, and tell me why in two lines.
-
-**Build and review**
-> Build it, run the check, look at one frame from every scene, fix overlaps, then render.
-
-**From a document**
-> Turn <file> into a 90-second storyboard. Use only facts from the file and tell me anything you had to leave out.
-
-**Failure or incident review**
-> Style incident. Show what happened, why, how we detect it, what we fix ourselves and what we ask the client.
-
-**Richer visuals**
-> Add a 3D scene like examples/settlement.template.src for <idea>, keeping the other scenes as they are.
+**Reel**
+> Make a 30-second reel from private/<name>.json. Keep the question and the answer. It must work without sound.
 
 **Podcast**
-> Write a two-voice conversation on <topic>, about 3 minutes, one point per scene.
+> Make a three-minute podcast on <topic>. Michael hosts, Emma explains. Use one real case from private/<file>, with the names removed.
 
-## Full film prompts
-Paste a whole file into a new chat opened in this folder.
+**Incident review**
+> Style incident. Show what happened by the clock, why, how we detect it, what we fix ourselves and what we ask the client. Agreed facts only: private/<file>.
 
+**Monthly update**
+> Make a 45-second newsroom short from private/<file>. One headline number, one chart, three highlights, what is next.
+
+**Choose for me**
+> Pick the style, voices and tones that suit this content, and tell me why in two lines.
+
+**A special animation**
+> In scene 3, show <idea> as a custom 3D scene, like scenes/rings3d.js. Show me one picture before going on.
+
+**Change one thing**
+> In private/<name>.json, make scene 4 calmer and shorten its second line. Record only that line again.
+
+**See what is possible**
+> Run the catalogue and show me the styles that would suit senior management.
+
+## Full briefs
 - [Custody explained](prompts/custody.md)
 - [Why trades fail to settle](prompts/settlement.md)

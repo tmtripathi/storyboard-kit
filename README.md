@@ -1,79 +1,68 @@
 # Storyboard kit
 
-Write a short storyboard file, pick a style, voices and tones, and get a narrated 1080p video with captions.
-Everything renders on your own PC.
+Write a short storyboard file and get a narrated video, a vertical reel or a podcast, made entirely on your own PC.
+Built to be used with Claude Code: open this folder, give a brief, approve the script, get the film.
 
-## What you need
+- **Four outputs:** explainer (16:9), short video, reel (9:16), podcast with transcript and subtitles.
+- **20 scene types:** flows, decision paths, timelines, tables, seven kinds of chart, three 3D scenes, and your own.
+- **Seven styles** that differ in layout, movement and charts, not only in colour.
+- **Voices:** 10 tones, 10 preset voices, or a copy of your own. Items appear on screen as the voice names them.
+- **Local and open source:** no account, no subscription, no web access once it is installed.
 
-Windows, [Node.js](https://nodejs.org) 22+, [Python](https://python.org) 3.10+, [FFmpeg](https://ffmpeg.org) on PATH,
-about 10 GB of free disk, and optionally an NVIDIA GPU (much faster narration).
-Read [OFFICE_USE.md](OFFICE_USE.md) before installing anything on a work PC.
+At work, read [OFFICE_USE.md](OFFICE_USE.md) first.
 
-## Set up (once, needs internet)
+## Set up once
+You need Windows, [Node.js](https://nodejs.org) 22+, [Python](https://python.org) 3.10+ and [FFmpeg](https://ffmpeg.org). Microsoft Edge or Chrome does the drawing.
 
 ```powershell
 .\setup.ps1
 ```
 
-With an NVIDIA GPU:
+That is enough to make videos with the plain Windows voices. For natural voices, or tones and your own voice:
 
 ```powershell
-.\setup.ps1 -Gpu
-```
-
-## Make a video
-
-```powershell
-.venv\Scripts\python engine\build.py storyboards\example.json
+.\setup.ps1 -Voices kokoro -GetModels
 ```
 
 ```powershell
-cd output\example
+.\setup.ps1 -Voices expressive -Gpu -GetModels
 ```
 
-```powershell
-npx hyperframes check
-```
+Leave out `-Gpu` without an NVIDIA card.
 
-```powershell
-npx hyperframes render -o example.mp4
-```
+## Use it with Claude
+Open the folder in Claude Code and ask, for example:
 
-The first build downloads the voice model (a few GB).
+> Make a 90-second explainer on why settlements fail, for new joiners. Use the facts in private/notes.md.
 
-## Using it with Claude Code
+Claude reads [CLAUDE.md](CLAUDE.md) and the [guides](guides), shows you the script, and waits for your OK. More examples: [PROMPTS.md](PROMPTS.md).
 
-Open this folder in Claude Code and ask, for example:
+## Use it yourself
 
-> Make a storyboard on corporate actions. Style boardroom. Voices me and bf_emma. Calm, then urgent for the deadline.
-
-More prompts are in [PROMPTS.md](PROMPTS.md). Claude reads [CLAUDE.md](CLAUDE.md) for the rules.
-
-## Storyboard file
-
-| Field | Meaning |
+| Command | Does |
 |---|---|
-| `style` | one of the 10 styles in `presets/presets.json` |
-| `brand`, `badge` | text shown top right |
-| `lights` | `true` adds light rays, `false` keeps the background calm |
-| `scenes[].type` | `title`, `points`, `flow`, `compare`, `bars`, `line` |
-| `scenes[].narration[]` | `voice`, `tone`, `text` (leave voice or tone out to use the style's default) |
+| `python kit.py doctor` | Shows what works on this PC and how to fix the rest |
+| `python kit.py new my-topic --format reel` | Starts `private/my-topic.json` |
+| `python kit.py check FILE` | Finds mistakes, text that does not fit, and overlaps |
+| `python kit.py frames FILE` | The same, with a picture of every scene |
+| `python kit.py draft FILE` | A quick half-size video with a quick voice |
+| `python kit.py render FILE` | The finished MP4, or the podcast audio (`--video` adds a waveform film) |
+| `python kit.py catalogue --voices` | A page showing every style and scene, and every tone and voice |
 
-See `storyboards/example.json` for every scene type. Keep about 3 to 5 items in a scene, or they will not fit.
+Try `python kit.py frames storyboards/settlement.json`.
 
-## Your own voice
+## What is where
 
-Record about 30 seconds of natural speech (the first 10 matter most) and save it as `my-voice/me.m4a`,
-or run `.\my-voice\record.ps1`. Use voice `me` in a storyboard. Without a recording, a preset voice is used.
-The recording is excluded from git. Only clone a voice with its owner's clear permission.
+| Folder | Holds |
+|---|---|
+| `private/` | Your real work. Git ignores it, so it cannot be published by accident |
+| `storyboards/` | Fictional examples to copy |
+| `scenes/` | Example custom animations |
+| `guides/`, `.claude/skills/` | What Claude needs to know |
+| `presets/` | Styles, tones and voices |
+| `engine/`, `kit.py` | The machinery |
+| `styles-library/` | Style guides from another open project, for ideas |
+| `output/`, `cache/`, `models/` | Made on your PC, ignored by git |
 
-## Inventory
-
-- Our 10 styles, 10 tones and voices: [presets/README.md](presets/README.md)
-- HyperFrames and Videowright style guides: [styles-library/README.md](styles-library/README.md)
-- Models and libraries: [DEPENDENCIES.md](DEPENDENCIES.md)
-
-## Examples with 3D and richer animation
-
-`examples/custody.template.src` and `examples/settlement.template.src` are the hand-built films (WebGL light,
-three.js 3D, chart races, radar). They are reference code for Claude to borrow from, not runnable on their own.
+## Licence
+[MIT](LICENSE) for this kit. The tools it uses have their own licences: [DEPENDENCIES.md](DEPENDENCIES.md).

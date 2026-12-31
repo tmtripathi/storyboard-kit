@@ -1,19 +1,65 @@
-# Dependencies and models
+# What the kit uses, and its licences
 
-Nothing below is stored in this repo. `setup.ps1` downloads it, or it downloads on first use.
+Checked on 31 December 2026 from the licence each installed package declares. Versions are pinned.
+"Show legal" marks anything other than a plain permissive licence. Nothing here needs an account or payment.
 
-| Item | Version | Where from | Fetched by | Licence |
-|---|---|---|---|---|
-| HyperFrames | 0.10.82 | https://github.com/heygen-com/hyperframes (npm) | setup | Apache-2.0 |
-| GSAP | 3.15.1 | https://github.com/greensock/GSAP (npm) | setup | GreenSock no-charge licence |
-| three.js | 0.188.0 | https://github.com/mrdoob/three.js (npm) | setup | MIT |
-| Chrome headless shell | chosen by HyperFrames | Google, via HyperFrames | first render | Chrome terms |
-| Kokoro model and voices | v1.0, about 330 MB | https://github.com/thewh1teagle/kokoro-onnx | setup | model Apache-2.0 |
-| kokoro-onnx | 0.7.0 | PyPI | setup | MIT |
-| Chatterbox TTS (code) | 0.1.7 | https://github.com/resemble-ai/chatterbox (PyPI) | setup | MIT, archived |
-| Chatterbox model weights | from Hugging Face | https://huggingface.co/ResembleAI/chatterbox | first narration | see model page |
-| PyTorch | 2.6.0 (CUDA 12.4 with -Gpu) | https://pytorch.org | setup | BSD-style |
-| Python | 3.11 for voices | fetched by uv | setup | PSF |
-| FFmpeg | your own install | https://ffmpeg.org | you | LGPL or GPL |
+## In this repository
+| Item | Licence |
+|---|---|
+| The kit's own code, guides, scenes and storyboards | MIT (`LICENSE`) |
+| Fonts in `engine/fonts`: Archivo Black, Caveat, EB Garamond, Inter, JetBrains Mono, Nunito, Oswald | SIL Open Font Licence 1.1 (texts beside the fonts) |
+| `styles-library/videowright` style guides, from github.com/scosman/videowright | MIT (text beside them) |
 
-Style guides in `styles-library/` are copies of text files, with their licences beside them.
+## Always installed (npm)
+| Item | Version | Licence | Note |
+|---|---|---|---|
+| HyperFrames | 0.10.82 | Apache-2.0 | Films the page. Ships GSAP and Pixabay sounds, which are **not** open source: setup deletes them |
+| three.js | 0.188.0 | MIT | 3D |
+| puppeteer-core | 25.19.0 | Apache-2.0 | Drives the browser for checks |
+| sharp (through HyperFrames) | 0.35.6 | Apache-2.0, with libvips under LGPL-3.0 | Show legal |
+| About 75 smaller packages | `package-lock.json` | MIT, Apache-2.0, ISC, BSD, 0BSD, CC0 | |
+
+## You provide
+| Item | Licence | Note |
+|---|---|---|
+| Node.js, Python | MIT, PSF | |
+| FFmpeg with libx264 | GPL | Show legal. An LGPL-only build cannot write the MP4 |
+| Microsoft Edge or Chrome | Vendor terms | Not open source, but already on the PC. Chromium (BSD) also works |
+| Windows voices | Part of Windows | Not open source. Only used when no other engine is ready |
+
+## With `-Voices kokoro`
+| Item | Version | Licence | Note |
+|---|---|---|---|
+| Kokoro model and voices | v1.0 | Apache-2.0 | |
+| kokoro-onnx, onnxruntime | 0.7.0, 1.32.0 | MIT | |
+| phonemizer, eSpeak NG | 3.6.0, 0.2.4 (loader) | **GPL-3.0** | Show legal. Turns text into sounds |
+| soundfile, numpy | 0.14.0, 2.6.0 | BSD-3-Clause | libsndfile inside is LGPL-2.1 |
+
+## With `-Voices expressive`
+| Item | Version | Licence | Note |
+|---|---|---|---|
+| Chatterbox, code and model | 0.1.7, revision `5bb1f6e` | MIT | **No longer maintained by its authors** |
+| Perth (inaudible watermark) | 1.0.1 | MIT | |
+| PyTorch, torchaudio | 2.6.0 | BSD | |
+| transformers, diffusers, s3tokenizer, gradio | 5.2.0, 0.29.0, 0.3.0, 6.8.0 | Apache-2.0 | gradio is installed but never started |
+| pykakasi | 2.3.0 | **GPL-3.0** | Show legal. For Japanese text, which the kit does not use |
+| soxr | 1.2.0 | LGPL-2.1 | Show legal |
+| certifi, orjson, tqdm | | MPL-2.0 in part | |
+| uv | 0.14.0 | MIT or Apache-2.0 | Installer only |
+| NVIDIA CUDA libraries, only with `-Gpu` | 12.4 | **NVIDIA terms, not open source** | Show legal, or leave out `-Gpu` |
+
+## Left out on purpose
+- **GSAP:** free, but its licence is not open source. The kit has its own small animation core instead (`engine/web/core.js`).
+- **Remotion:** companies need a paid licence.
+- **Motion Canvas:** open source, but a second way of filming with no clear gain here.
+- **Music and sound effects:** no source with a licence cleared for company use. Add your firm's own if it has some.
+- **Voice engines with non-commercial models.** Check the model's licence as well as the code's before adding any.
+
+## Alternatives to Chatterbox, for when it stops working
+Looked at in December 2026, not tested in this kit.
+
+| Engine | Licence | Trade-off |
+|---|---|---|
+| Kokoro (already here) | Apache-2.0 | Dependable and fast, but no tones and no copy of your voice |
+| Pocket TTS | Code MIT, model CC-BY-4.0 | Small and runs on any processor. Voice copying needs a model behind a Hugging Face login |
+| Qwen3-TTS | Apache-2.0 | More expressive, but 2.5 GB and heavy for a 4 GB card |

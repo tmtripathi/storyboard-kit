@@ -1,0 +1,10 @@
+{
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "ffmpeg": "C:/Tools/ffmpeg/bin/ffmpeg.exe",
+  "ffprobe": "C:/Tools/ffmpeg/bin/ffprobe.exe",
+  "node": "C:/Program Files/nodejs/node.exe",
+  "python_voices": "C:/existing/environment/with/kokoro-onnx/Scripts/python.exe",
+  "python_expressive": "C:/existing/environment/with/chatterbox/Scripts/python.exe",
+  "kokoro_models": "C:/models/kokoro",
+  "chatterbox_models": "C:/models/chatterbox"
+}

@@ -1,7 +1,7 @@
 """Storyboard kit: one command from a storyboard file to a video, reel or podcast. Needs only Python itself.
 
   python kit.py doctor                 what works on this PC, and what to do about the rest
-  python kit.py new NAME --format reel start a storyboard (formats: wide, short, reel, podcast)
+  python kit.py new NAME --format reel start private/NAME.json (formats: wide, short, reel, podcast)
   python kit.py check FILE             find mistakes, text that does not fit, and overlaps (no voices, seconds)
   python kit.py frames FILE            the same, plus a picture of every scene
   python kit.py draft FILE             quick small video with a quick voice
@@ -153,11 +153,12 @@ STARTERS["short"] = dict(STARTERS["wide"], format="short")
 
 
 def cmd_new(args):
-    target = ROOT / "storyboards" / f"{Path(args.name).stem}.json"
+    target = ROOT / "private" / f"{Path(args.name).stem}.json"  # git ignores this folder, so real work is never published
     if target.exists():
         sys.exit(f"{target} already exists. Choose another name.")
+    target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(STARTERS[args.format], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Created {target}\nEdit it, then run:  python kit.py frames storyboards/{target.name}")
+    print(f"Created {target}\nEdit it, then run:  python kit.py frames private/{target.name}")
 
 
 def cmd_catalogue(args):
@@ -165,7 +166,7 @@ def cmd_catalogue(args):
     out = OUTPUT / "catalogue"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
-    samples = json.loads((ROOT / "storyboards/samples.json").read_text(encoding="utf-8"))
+    samples, _ = load(ROOT / "storyboards/samples.json")
     every = [s for s in samples["scenes"] if s["type"] != "custom"]
     pick = [s for s in every if s["type"] in ("title", "points", "bars", "decision", "timeline")]
     plan = [("scenes", "corporate", "wide", every), ("scenes in a reel", "playful", "reel", every)] + [(f"style: {n}", n, "wide", pick) for n in PRESETS["styles"]]
