@@ -1,5 +1,5 @@
 """Quick checks of the parts that need no browser or voice.  python -m unittest discover tests"""
-import json, sys, tempfile, unittest
+import json, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,6 +90,20 @@ class Timing(unittest.TestCase):
 
     def test_clock(self):
         self.assertEqual(page.stamp(59.9996), "00:01:00,000")
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class Figures(unittest.TestCase):
+    """What the screen says must be exactly the figure in the storyboard."""
+    CASES = [("1350000", "1.35M"), ("1234567", "1,234,567"), ("1234570", "1,234,570"), ("9500", "9,500"), ("20000", "20k"), ("99.95", "99.95"), ("-20000", "-20k"),
+             ("1.5e12", "1.5T"), ("1234560000000", "1,234,560,000,000"), ("21350, [20000, 21350]", "21.35k"), ("21357, [20000, 21357]", "21,357"),
+             ("20000, [20000, 21357]", "20,000"), ("9500, [9500, 12000]", "9,500"), ("12000, [9500, 12000]", "12,000"), ("1, [1, 2.5]", "1.0"), ("0, [0, 20000]", "0")]
+
+    def test_nothing_is_rounded_away(self):
+        code = re.search(r"  const decimals = .*?// end fmt", (ROOT / "engine/web/core.js").read_text(encoding="utf-8"), re.S).group()
+        calls = ",".join(f"fmt({c})" for c, _ in self.CASES)
+        out = subprocess.run(["node", "-e", f"{code}\nconsole.log(JSON.stringify([{calls}]))"], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [want for _, want in self.CASES])
 
 
 if __name__ == "__main__":

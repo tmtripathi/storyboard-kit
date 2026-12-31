@@ -35,7 +35,7 @@ add("bars3d", (sc, s, body) => {
   return { scene: g, draw(t) {
     const a = lerp(-.22, .16, (t - sc.start) / (sc.end - sc.start)), far = tall ? 21 : Math.max(17, n * 2.9);
     aim(Math.sin(a) * far, tall ? 5 : 4.6, Math.cos(a) * far, 0, tall ? 2.6 : 1.7, 0);
-    bars.forEach(b => { const k = seg(t, b.at, 1), h = Math.max(.02, b.h * k); b.m.scale.y = h; b.m.position.set(b.x, h / 2, 0); b.num.firstChild.textContent = fmt(b.v * k, b.v) + (s.unit || ""); place(body, b.num, b.x, h + .5, 0, clamp((t - b.at) * 4)); place(body, b.lab, b.x, -.35, 1.2, clamp((t - b.at + .3) * 4)); });
+    bars.forEach(b => { const k = seg(t, b.at, 1), h = Math.max(.02, b.h * k); b.m.scale.y = h; b.m.position.set(b.x, h / 2, 0); b.num.firstChild.textContent = fmt(b.v * k, s.values) + (s.unit || ""); place(body, b.num, b.x, h + .5, 0, clamp((t - b.at) * 4)); place(body, b.lab, b.x, -.35, 1.2, clamp((t - b.at + .3) * 4)); });
   } };
 });
 

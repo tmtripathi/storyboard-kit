@@ -14,13 +14,12 @@ window.Kit = (() => {
   const el = (parent, tag, cls = "", text) => { const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; parent.appendChild(n); return n; };
   const svg = (parent, tag, attrs = {}, text) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text !== undefined) n.textContent = text; parent.appendChild(n); return n; };
   const decimals = v => (String(v).split(".")[1] || "").length;
-  const fmt = (v, like = v) => { // 1,350,000 -> 1.35M, but only when nothing is lost
-    for (const [size, mark] of [[1e9, "B"], [1e6, "M"], [1e4, "k"]]) {
-      const unit = size === 1e4 ? 1e3 : size;
-      if (Math.abs(like) >= size && Math.abs(like / unit * 100 - Math.round(like / unit * 100)) < 1e-6) return (v / unit).toFixed(decimals(like / unit)) + mark;
-    }
-    return Number(v).toLocaleString("en-GB", { minimumFractionDigits: decimals(like), maximumFractionDigits: decimals(like) });
-  };
+  const fmt = (v, like = v) => { // 1,350,000 -> 1.35M, but only when nothing is lost. In a chart, `like` is all its values, so they share one form
+    const all = [like].flat(), most = unit => Math.max(...all.map(x => decimals(x / unit)));
+    for (const [size, unit, mark] of [[1e12, 1e12, "T"], [1e9, 1e9, "B"], [1e6, 1e6, "M"], [1e4, 1e3, "k"]])
+      if (all.every(x => Math.abs(x) >= size && Math.abs(x) < unit * 1e3 && Math.abs(x / unit * 100 - Math.round(x / unit * 100)) < 1e-6)) return (v / unit).toFixed(most(unit)) + mark;
+    return Number(v).toLocaleString("en-GB", { minimumFractionDigits: most(1), maximumFractionDigits: most(1) });
+  }; // end fmt
 
   /* How each style moves. `enter` is where an item comes from: x, y, z (px), s (scale), r (degrees), o (opacity), wipe. */
   const LOOKS = {
