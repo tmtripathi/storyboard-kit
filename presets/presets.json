@@ -1,381 +1,318 @@
 {
-  "_tone_fields": "exaggeration = emotional intensity; cfg = pacing (lower is slower, more dramatic); temperature = variation; tempo = playback speed; lufs = loudness (nearer zero is louder)",
-  "tones": {
-    "calm": {
-      "exaggeration": 0.3,
-      "cfg": 0.45,
-      "temperature": 0.6,
-      "tempo": 0.96,
-      "lufs": -21,
-      "use": "definitions, reassurance"
-    },
-    "warm": {
-      "exaggeration": 0.5,
-      "cfg": 0.5,
-      "temperature": 0.7,
-      "tempo": 1.0,
-      "lufs": -19,
-      "use": "openings, client advice"
-    },
-    "neutral": {
-      "exaggeration": 0.4,
-      "cfg": 0.5,
-      "temperature": 0.6,
-      "tempo": 1.0,
-      "lufs": -19,
-      "use": "process steps, facts"
-    },
-    "confident": {
-      "exaggeration": 0.65,
-      "cfg": 0.45,
-      "temperature": 0.7,
-      "tempo": 1.0,
-      "lufs": -18,
-      "use": "results, recommendations"
-    },
-    "happy": {
-      "exaggeration": 0.8,
-      "cfg": 0.45,
-      "temperature": 0.8,
-      "tempo": 1.03,
-      "lufs": -18,
-      "use": "good news, team wins"
-    },
-    "excited": {
-      "exaggeration": 1.2,
-      "cfg": 0.35,
-      "temperature": 0.9,
-      "tempo": 1.06,
-      "lufs": -16,
-      "use": "launches, growth moments"
-    },
-    "serious": {
-      "exaggeration": 0.6,
-      "cfg": 0.3,
-      "temperature": 0.7,
-      "tempo": 0.95,
-      "lufs": -19,
-      "use": "risk, controls"
-    },
-    "sad": {
-      "exaggeration": 0.45,
-      "cfg": 0.25,
-      "temperature": 0.6,
-      "tempo": 0.9,
-      "lufs": -22,
-      "use": "losses, lessons learned"
-    },
-    "urgent": {
-      "exaggeration": 1.1,
-      "cfg": 0.4,
-      "temperature": 0.8,
-      "tempo": 1.1,
-      "lufs": -16,
-      "use": "deadlines, incidents, anger"
-    },
-    "hushed": {
-      "exaggeration": 0.25,
-      "cfg": 0.25,
-      "temperature": 0.6,
-      "tempo": 0.9,
-      "lufs": -23,
-      "use": "closing line, suspense"
-    }
+ "_tone_fields": "exaggeration = emotional intensity; cfg = pacing (lower is slower, more dramatic); temperature = variation; tempo = playback speed; lufs = loudness (nearer zero is louder)",
+ "tones": {
+  "calm": {
+   "exaggeration": 0.3,
+   "cfg": 0.45,
+   "temperature": 0.6,
+   "tempo": 0.96,
+   "lufs": -21,
+   "use": "definitions, reassurance"
   },
-  "voices": {
-    "me": {
-      "label": "Your own voice",
-      "source": "my-voice/me.m4a (your own recording, never committed)"
-    },
-    "af_heart": {
-      "label": "American, female"
-    },
-    "af_bella": {
-      "label": "American, female"
-    },
-    "af_nicole": {
-      "label": "American, female"
-    },
-    "af_sarah": {
-      "label": "American, female"
-    },
-    "am_michael": {
-      "label": "American, male"
-    },
-    "am_fenrir": {
-      "label": "American, male"
-    },
-    "am_puck": {
-      "label": "American, male"
-    },
-    "bf_emma": {
-      "label": "British, female"
-    },
-    "bm_george": {
-      "label": "British, male"
-    },
-    "bm_fable": {
-      "label": "British, male"
-    }
+  "warm": {
+   "exaggeration": 0.5,
+   "cfg": 0.5,
+   "temperature": 0.7,
+   "tempo": 1.0,
+   "lufs": -19,
+   "use": "openings, client advice"
   },
-  "styles": {
-    "corporate": {
-      "look": "navy and slate gradient, blue and teal accents",
-      "font": "Segoe UI",
-      "motion": "smooth slides, count-up charts",
-      "three_d": "little",
-      "tones": [
-        "neutral",
-        "confident",
-        "warm"
-      ],
-      "voices": [
-        "me",
-        "bf_emma"
-      ],
-      "theme": {
-        "bg1": "#14294a",
-        "bg2": "#081326",
-        "ink": "#f5f9ff",
-        "soft": "#b9cbe8",
-        "accent": "#4cc9f0",
-        "accent2": "#06d6a0",
-        "card": "#12305c",
-        "font": "'Segoe UI', sans-serif",
-        "head": "'Segoe UI', sans-serif"
-      }
-    },
-    "boardroom": {
-      "look": "charcoal with muted gold, lots of space, one message per screen",
-      "font": "Georgia headings, Segoe UI text",
-      "motion": "slow fades, few large numbers",
-      "three_d": "none",
-      "tones": [
-        "confident",
-        "serious",
-        "calm"
-      ],
-      "voices": [
-        "me",
-        "bm_george"
-      ],
-      "theme": {
-        "bg1": "#262626",
-        "bg2": "#111111",
-        "ink": "#f4f0e6",
-        "soft": "#bdb6a5",
-        "accent": "#c9a227",
-        "accent2": "#8f7a3a",
-        "card": "#1f1f1f",
-        "font": "'Segoe UI', sans-serif",
-        "head": "Georgia, serif"
-      }
-    },
-    "playful": {
-      "look": "bright coral, yellow and mint, rounded shapes, mascots of our own",
-      "font": "Segoe UI Black",
-      "motion": "bouncy pops, quick cuts",
-      "three_d": "toy-like blocks",
-      "tones": [
-        "happy",
-        "excited",
-        "warm"
-      ],
-      "voices": [
-        "am_puck",
-        "af_bella"
-      ],
-      "theme": {
-        "bg1": "#fff4e0",
-        "bg2": "#ffe3d3",
-        "ink": "#2b2140",
-        "soft": "#5d5175",
-        "accent": "#ff6b5a",
-        "accent2": "#2ec4a6",
-        "card": "#ffffff",
-        "font": "'Segoe UI', sans-serif",
-        "head": "'Segoe UI Black', sans-serif"
-      }
-    },
-    "future": {
-      "look": "deep indigo to violet, thin glowing lines, roadmap timelines",
-      "font": "Segoe UI Light",
-      "motion": "camera fly-throughs",
-      "three_d": "paths and city blocks",
-      "tones": [
-        "confident",
-        "excited"
-      ],
-      "voices": [
-        "af_sarah",
-        "am_michael"
-      ],
-      "theme": {
-        "bg1": "#231a52",
-        "bg2": "#0c0a24",
-        "ink": "#f3f0ff",
-        "soft": "#c3b9ee",
-        "accent": "#9d7bff",
-        "accent2": "#4cc9f0",
-        "card": "#2b2263",
-        "font": "'Segoe UI', sans-serif",
-        "head": "'Segoe UI Light', sans-serif"
-      }
-    },
-    "scifi": {
-      "look": "black, cyan and magenta, holographic grid, rays and particles",
-      "font": "Consolas",
-      "motion": "scan lines, glitch cuts, radar sweeps",
-      "three_d": "heavy",
-      "tones": [
-        "serious",
-        "urgent",
-        "hushed"
-      ],
-      "voices": [
-        "am_fenrir",
-        "af_nicole"
-      ],
-      "theme": {
-        "bg1": "#05070f",
-        "bg2": "#000000",
-        "ink": "#d9fbff",
-        "soft": "#86c9d4",
-        "accent": "#00e5ff",
-        "accent2": "#ff3ec8",
-        "card": "#08141d",
-        "font": "Consolas, monospace",
-        "head": "Consolas, monospace"
-      }
-    },
-    "serene": {
-      "look": "soft sage and sand gradient, gentle shading",
-      "font": "Segoe UI Light",
-      "motion": "slow drifts and dissolves",
-      "three_d": "soft shapes",
-      "tones": [
-        "calm",
-        "warm",
-        "hushed"
-      ],
-      "voices": [
-        "af_heart",
-        "af_nicole"
-      ],
-      "theme": {
-        "bg1": "#eef1e8",
-        "bg2": "#ded8c6",
-        "ink": "#2f3b33",
-        "soft": "#5c6b60",
-        "accent": "#6f9277",
-        "accent2": "#c49a6c",
-        "card": "#f8f7f0",
-        "font": "'Segoe UI', sans-serif",
-        "head": "'Segoe UI Light', sans-serif"
-      }
-    },
-    "newsroom": {
-      "look": "white and ink with one red accent, headline banners",
-      "font": "Georgia headings, Segoe UI text",
-      "motion": "tickers, chart races",
-      "three_d": "none",
-      "tones": [
-        "neutral",
-        "confident"
-      ],
-      "voices": [
-        "bm_fable",
-        "bf_emma"
-      ],
-      "theme": {
-        "bg1": "#ffffff",
-        "bg2": "#eef0f3",
-        "ink": "#14161a",
-        "soft": "#4c525c",
-        "accent": "#c8102e",
-        "accent2": "#1c3f94",
-        "card": "#ffffff",
-        "font": "'Segoe UI', sans-serif",
-        "head": "Georgia, serif"
-      }
-    },
-    "whiteboard": {
-      "look": "off-white, hand-drawn lines and marker colours",
-      "font": "Segoe Print",
-      "motion": "lines drawing themselves",
-      "three_d": "none",
-      "tones": [
-        "warm",
-        "happy",
-        "neutral"
-      ],
-      "voices": [
-        "me",
-        "am_michael"
-      ],
-      "theme": {
-        "bg1": "#fbfbf6",
-        "bg2": "#f1f1ea",
-        "ink": "#1f2430",
-        "soft": "#565d6b",
-        "accent": "#1667c7",
-        "accent2": "#d9534f",
-        "card": "#ffffff",
-        "font": "'Segoe Print', cursive",
-        "head": "'Segoe Print', cursive"
-      }
-    },
-    "incident": {
-      "look": "near-black with amber and red status colours, clocks and timelines",
-      "font": "Segoe UI, Consolas for times",
-      "motion": "countdowns, alerts, root-cause trees",
-      "three_d": "failed links in a chain",
-      "tones": [
-        "urgent",
-        "serious",
-        "calm"
-      ],
-      "voices": [
-        "bm_george",
-        "af_heart"
-      ],
-      "theme": {
-        "bg1": "#1a1512",
-        "bg2": "#0a0807",
-        "ink": "#fff5ec",
-        "soft": "#cdbcab",
-        "accent": "#ffb000",
-        "accent2": "#ff4d4d",
-        "card": "#261c15",
-        "font": "'Segoe UI', sans-serif",
-        "head": "'Segoe UI', sans-serif"
-      }
-    },
-    "client": {
-      "look": "ivory and deep blue, elegant and light",
-      "font": "Georgia headings, Segoe UI text",
-      "motion": "gentle reveals, journey maps",
-      "three_d": "little",
-      "tones": [
-        "warm",
-        "calm",
-        "confident"
-      ],
-      "voices": [
-        "af_sarah",
-        "me"
-      ],
-      "theme": {
-        "bg1": "#fbf7ee",
-        "bg2": "#efe8d8",
-        "ink": "#122a4e",
-        "soft": "#475a7a",
-        "accent": "#1f4e8c",
-        "accent2": "#b8893b",
-        "card": "#ffffff",
-        "font": "'Segoe UI', sans-serif",
-        "head": "Georgia, serif"
-      }
-    }
+  "neutral": {
+   "exaggeration": 0.4,
+   "cfg": 0.5,
+   "temperature": 0.6,
+   "tempo": 1.0,
+   "lufs": -19,
+   "use": "process steps, facts"
+  },
+  "confident": {
+   "exaggeration": 0.65,
+   "cfg": 0.45,
+   "temperature": 0.7,
+   "tempo": 1.0,
+   "lufs": -18,
+   "use": "results, recommendations"
+  },
+  "happy": {
+   "exaggeration": 0.8,
+   "cfg": 0.45,
+   "temperature": 0.8,
+   "tempo": 1.03,
+   "lufs": -18,
+   "use": "good news, team wins"
+  },
+  "excited": {
+   "exaggeration": 1.2,
+   "cfg": 0.35,
+   "temperature": 0.9,
+   "tempo": 1.06,
+   "lufs": -16,
+   "use": "launches, growth moments"
+  },
+  "serious": {
+   "exaggeration": 0.6,
+   "cfg": 0.3,
+   "temperature": 0.7,
+   "tempo": 0.95,
+   "lufs": -19,
+   "use": "risk, controls"
+  },
+  "sad": {
+   "exaggeration": 0.45,
+   "cfg": 0.25,
+   "temperature": 0.6,
+   "tempo": 0.9,
+   "lufs": -22,
+   "use": "losses, lessons learned"
+  },
+  "urgent": {
+   "exaggeration": 1.1,
+   "cfg": 0.4,
+   "temperature": 0.8,
+   "tempo": 1.1,
+   "lufs": -16,
+   "use": "deadlines, incidents, anger"
+  },
+  "hushed": {
+   "exaggeration": 0.25,
+   "cfg": 0.25,
+   "temperature": 0.6,
+   "tempo": 0.9,
+   "lufs": -23,
+   "use": "closing line, suspense"
   }
+ },
+ "voices": {
+  "me": {
+   "label": "Your own voice",
+   "source": "my-voice/me.m4a (your own recording, never committed)"
+  },
+  "af_heart": {
+   "label": "American, female",
+   "gender": "female"
+  },
+  "af_bella": {
+   "label": "American, female",
+   "gender": "female"
+  },
+  "af_nicole": {
+   "label": "American, female",
+   "gender": "female"
+  },
+  "af_sarah": {
+   "label": "American, female",
+   "gender": "female"
+  },
+  "am_michael": {
+   "label": "American, male",
+   "gender": "male"
+  },
+  "am_fenrir": {
+   "label": "American, male",
+   "gender": "male"
+  },
+  "am_puck": {
+   "label": "American, male",
+   "gender": "male"
+  },
+  "bf_emma": {
+   "label": "British, female",
+   "gender": "female"
+  },
+  "bm_george": {
+   "label": "British, male",
+   "gender": "male"
+  },
+  "bm_fable": {
+   "label": "British, male",
+   "gender": "male"
+  }
+ },
+ "styles": {
+  "corporate": {
+   "best_for": "everyday team material, processes, client updates",
+   "look": "navy gradient, cards with a coloured top edge, title top left",
+   "motion": "cards rise into place, scenes slide sideways",
+   "tones": [
+    "neutral",
+    "confident",
+    "warm"
+   ],
+   "voices": [
+    "me",
+    "bf_emma"
+   ],
+   "theme": {
+    "bg1": "#14294a",
+    "bg2": "#081326",
+    "ink": "#f5f9ff",
+    "soft": "#b9cbe8",
+    "accent": "#4cc9f0",
+    "accent2": "#06d6a0",
+    "card": "#12305c",
+    "font": "'Kit Sans', 'Segoe UI', sans-serif",
+    "head": "'Kit Sans', 'Segoe UI', sans-serif",
+    "warn": "#ffb454"
+   }
+  },
+  "boardroom": {
+   "best_for": "senior management, strategy, calm change messages",
+   "look": "charcoal and gold, centred serif, numbered lines instead of cards, wide margins",
+   "motion": "slow fades, nothing slides",
+   "tones": [
+    "confident",
+    "serious",
+    "calm"
+   ],
+   "voices": [
+    "me",
+    "bm_george"
+   ],
+   "theme": {
+    "bg1": "#262626",
+    "bg2": "#111111",
+    "ink": "#f4f0e6",
+    "soft": "#bdb6a5",
+    "accent": "#c9a227",
+    "accent2": "#8f7a3a",
+    "card": "#1f1f1f",
+    "font": "'Kit Sans', 'Segoe UI', sans-serif",
+    "head": "'Kit Serif', Georgia, serif",
+    "warn": "#e58f6a"
+   }
+  },
+  "newsroom": {
+   "best_for": "monthly updates, results, announcements",
+   "look": "white page, black masthead, condensed headlines, columns with rules, horizontal bars, captions in a black strip",
+   "motion": "text wipes in from the left, a red bar sweeps between scenes",
+   "tones": [
+    "neutral",
+    "confident"
+   ],
+   "voices": [
+    "bm_fable",
+    "bf_emma"
+   ],
+   "theme": {
+    "bg1": "#ffffff",
+    "bg2": "#eef0f3",
+    "ink": "#14161a",
+    "soft": "#4c525c",
+    "accent": "#c8102e",
+    "accent2": "#1c3f94",
+    "card": "#ffffff",
+    "font": "'Kit Sans', 'Segoe UI', sans-serif",
+    "head": "'Kit Narrow', 'Bahnschrift Condensed', sans-serif",
+    "warn": "#b8420a"
+   }
+  },
+  "whiteboard": {
+   "best_for": "explaining a concept, training",
+   "look": "off-white board with a dot grid, handwriting, wobbly marker boxes, hatched charts",
+   "motion": "boxes sketch in, the board scrolls up between scenes",
+   "tones": [
+    "warm",
+    "happy",
+    "neutral"
+   ],
+   "voices": [
+    "me",
+    "am_michael"
+   ],
+   "theme": {
+    "bg1": "#fbfbf6",
+    "bg2": "#f1f1ea",
+    "ink": "#1f2430",
+    "soft": "#565d6b",
+    "accent": "#1667c7",
+    "accent2": "#d9534f",
+    "card": "#ffffff",
+    "font": "'Kit Hand', 'Segoe Print', cursive",
+    "head": "'Kit Hand', 'Segoe Print', cursive",
+    "warn": "#c8321f"
+   }
+  },
+  "playful": {
+   "best_for": "reels, team events, training breaks",
+   "look": "full-screen colour blocks that change each scene, heavy type, tilted stickers",
+   "motion": "stickers pop with a bounce, a circle opens the next scene",
+   "tones": [
+    "happy",
+    "excited",
+    "warm"
+   ],
+   "voices": [
+    "am_puck",
+    "af_bella"
+   ],
+   "theme": {
+    "bg1": "#fff4e0",
+    "bg2": "#ffe3d3",
+    "ink": "#2b2140",
+    "soft": "#5d5175",
+    "accent": "#ff6b5a",
+    "accent2": "#2ec4a6",
+    "card": "#ffffff",
+    "font": "'Kit Round', 'Segoe UI', sans-serif",
+    "head": "'Kit Black', 'Segoe UI Black', sans-serif",
+    "warn": "#c22f1c"
+   }
+  },
+  "future": {
+   "best_for": "strategy, roadmaps, openings, innovation",
+   "look": "indigo to violet with live light rays and a horizon grid, glowing outlines, items climbing in steps",
+   "motion": "items fly forward in depth, the camera zooms through each scene",
+   "tones": [
+    "confident",
+    "excited"
+   ],
+   "voices": [
+    "af_sarah",
+    "am_michael"
+   ],
+   "theme": {
+    "bg1": "#231a52",
+    "bg2": "#0c0a24",
+    "ink": "#f3f0ff",
+    "soft": "#c3b9ee",
+    "accent": "#9d7bff",
+    "accent2": "#4cc9f0",
+    "card": "#2b2263",
+    "font": "'Kit Sans', 'Segoe UI', sans-serif",
+    "head": "'Kit Sans', 'Segoe UI', sans-serif",
+    "warn": "#ffb454"
+   }
+  },
+  "incident": {
+   "best_for": "failures, risk, controls, lessons learned, monitoring",
+   "look": "near-black control room, monospaced labels, status bar with a running clock, log rows, segmented bars",
+   "motion": "rows switch on like a console, a short glitch between scenes",
+   "tones": [
+    "urgent",
+    "serious",
+    "calm"
+   ],
+   "voices": [
+    "bm_george",
+    "af_heart"
+   ],
+   "theme": {
+    "bg1": "#1a1512",
+    "bg2": "#0a0807",
+    "ink": "#fff5ec",
+    "soft": "#cdbcab",
+    "accent": "#ffb000",
+    "accent2": "#ff4d4d",
+    "card": "#261c15",
+    "font": "'Kit Sans', 'Segoe UI', sans-serif",
+    "head": "'Kit Mono', Consolas, monospace",
+    "warn": "#ff5a4f"
+   }
+  }
+ },
+ "merged_styles": {
+  "client": "corporate",
+  "serene": "boardroom",
+  "scifi": "incident"
+ }
 }

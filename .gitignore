@@ -1,15 +1,23 @@
+# Made on each PC: never commit
+output/
+cache/
+models/
 node_modules/
 .venv/
 .venv-expressive/
-.python/
-output/
+kit.config.json
+__pycache__/
+
+# Your own voice, and anything recorded
 my-voice/*
-!my-voice/record.ps1
 !my-voice/READ_THIS_ALOUD.txt
+!my-voice/record.ps1
 *.wav
 *.mp3
 *.m4a
+*.flac
 *.mp4
-*.ttf
-__pycache__/
-.hyperframes/
+*.webm
+
+# Real work: keep real storyboards in the private folder, not in the public repo
+private/

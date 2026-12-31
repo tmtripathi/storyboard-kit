@@ -1,0 +1,28 @@
+{
+  "about": "One scene of every type, used by  python kit.py catalogue. Copy scenes from here. BAT and all figures are invented.",
+  "format": "wide",
+  "style": "corporate",
+  "brand": "BAT",
+  "badge": "Fictional, for illustration",
+  "scenes": [
+    {"type": "title", "kicker": "Asset servicing", "title": "How a dividend reaches the client", "sub": "A two-minute guide for new joiners"},
+    {"type": "statement", "text": "One late instruction can delay a whole chain of trades."},
+    {"type": "number", "prefix": "", "value": 97.4, "unit": "%", "label": "of instructions matched on the first day"},
+    {"type": "points", "title": "What a custodian does", "items": [{"label": "Safekeeping", "note": "Holds the assets"}, {"label": "Settlement", "note": "Exchanges cash and shares"}, {"label": "Income", "note": "Collects dividends and interest"}]},
+    {"type": "flow", "title": "From announcement to payment", "steps": [{"label": "Announce", "note": "Issuer sets the terms"}, {"label": "Notify", "note": "Clients are told"}, {"label": "Reconcile", "note": "Positions are agreed"}, {"label": "Pay", "note": "Cash is credited"}]},
+    {"type": "decision", "title": "Who fixes the break?", "question": "Can we fix it ourselves?", "yes": {"label": "Yes: we act", "items": ["Correct our own error", "Re-send the message", "Chase the counterparty"]}, "no": {"label": "No: ask the client", "items": ["Quantity differs", "Instruction missing"]}},
+    {"type": "timeline", "title": "One morning, one missed cut-off", "events": [{"when": "09:00", "label": "Instruction arrives"}, {"when": "10:15", "label": "Status unmatched", "note": "Quantity differs", "flag": true}, {"when": "11:30", "label": "Client confirms"}, {"when": "12:00", "label": "Matched in time"}]},
+    {"type": "compare", "title": "Two ways to instruct", "left": {"heading": "By email", "rows": ["Typed by hand", "Checked twice", "Slow at month end"]}, "right": {"heading": "By message", "rows": ["Sent by the system", "Checked automatically", "Same speed every day"]}, "verdict": "Messages leave fewer gaps"},
+    {"type": "table", "title": "Status at 11:00", "columns": ["Market", "Trades", "Matched", "Status"], "rows": [["Market A", "1,240", "99%", "On track"], ["Market B", "860", "91%", "!At risk"], ["Market C", "415", "98%", "On track"]], "highlight": 2},
+    {"type": "bars", "title": "Where delays start", "labels": ["Late instruction", "Wrong details", "No shares", "No cash"], "values": [42, 27, 19, 12], "unit": "%", "highlight": "Late instruction", "source": "Invented figures"},
+    {"type": "line", "title": "Matched on the first day", "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], "values": [88.5, 90.1, 89.4, 92.8, 95.2, 97.4], "unit": "%"},
+    {"type": "race", "title": "Open items by team", "labels": ["Q1", "Q2", "Q3", "Q4"], "series": [{"name": "Income", "values": [120, 96, 70, 41]}, {"name": "Settlement", "values": [80, 92, 88, 74]}, {"name": "Tax", "values": [45, 52, 66, 81]}], "highlight": "Tax"},
+    {"type": "share", "title": "How instructions arrive", "labels": ["Automated message", "Portal", "Email"], "values": [71, 21, 8], "unit": "%"},
+    {"type": "radar", "title": "Two teams, five strengths", "labels": ["Speed", "Accuracy", "Coverage", "Cost", "Service"], "series": [{"name": "Team A", "values": [8, 6, 7, 5, 9]}, {"name": "Team B", "values": [6, 9, 5, 8, 6]}], "max": 10},
+    {"type": "quote", "text": "If the details are right on day one, day two is quiet.", "by": "A fictional operations lead"},
+    {"type": "bars3d", "title": "Volumes by quarter", "labels": ["Q1", "Q2", "Q3", "Q4"], "values": [320, 410, 385, 520], "unit": "k", "highlight": "Q4"},
+    {"type": "gates3d", "title": "Four gates to settlement", "steps": ["Instruct", "Match", "Fund", "Settle"], "stop": 2},
+    {"type": "balance3d", "title": "The two sides do not agree", "left": {"label": "Client", "value": "10,000 shares", "weight": 10}, "right": {"label": "Counterparty", "value": "1,000 shares", "weight": 1}, "verdict": "Unmatched"},
+    {"type": "talk", "title": "Two people talking", "narration": [{"voice": "am_michael", "tone": "warm", "text": "So what happens when the two sides do not agree?"}, {"voice": "bf_emma", "tone": "neutral", "text": "The trade waits, and somebody has to find out why."}]}
+  ]
+}
