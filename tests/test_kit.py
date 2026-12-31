@@ -75,6 +75,9 @@ class Timing(unittest.TestCase):
         at = timing.place(["Zebra", "Match", "Other", "Instruct"], [(0, "We instruct."), (2, "We match.")], 0, 5)
         self.assertEqual(at, sorted(at))
 
+    def test_first_item_does_not_wait(self):
+        self.assertLess(timing.place(["Before", "After"], [(0, "Nothing gets lost, and every idea has an owner.")], 0, 4)[0], .5)
+
     def test_numbers_stay_whole(self):
         self.assertEqual(timing.phrases("It says 10,000 shares, not 1.5. Really?"), ["It says 10,000 shares,", "not 1.5.", "Really?"])
 

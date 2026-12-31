@@ -139,6 +139,8 @@ def place(names, spoken, start, end):
                 at[i], last = spoken[j][0], j
                 break
     first, final = start + .15, max(start + .15, min(end - .9, start + (end - start) * .8))
+    if at[0] is None:
+        at[0] = first  # never leave the scene empty while the voice starts
     known = [(-1, first - .01)] + [(i, t) for i, t in enumerate(at) if t is not None] + [(len(names), final + .3)]
     for (i, a), (j, b) in zip(known, known[1:]):
         for k in range(i + 1, j):
