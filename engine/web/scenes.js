@@ -98,15 +98,17 @@
   } });
 
   scene("line", { build(sc, s, body) { body.classList.add("plot"); }, after(sc, s, body) {
-    const w = body.clientWidth, h = body.clientHeight, g = wires(body), n = s.values.length, fs = tall ? 40 : 34, lo = Math.min(0, ...s.values), hi = Math.max(...s.values), least = Math.min(...s.values), step = 10 ** Math.floor(Math.log10(hi - least || 1)), base = least > hi * .5 ? Math.floor((least - (hi - least) * .6) / step) * step : lo; // a high, flat series is easier to read on a cut scale, and the picture says so
+    const w = body.clientWidth, h = body.clientHeight, g = wires(body), n = s.values.length, fs = tall ? 40 : 34, lo = Math.min(0, ...s.values), hi = Math.max(...s.values), least = Math.min(...s.values), step = 10 ** Math.floor(Math.log10(hi - least || 1)), base = least > hi * .5 && hi > least ? Math.floor((least - (hi - least) * .6) / step) * step : lo; // a high, flat series is easier to read on a cut scale, and the picture says so
     const X = i => 90 + i * (w - 180) / (n - 1), Y = v => h - fs * 2.2 - (v - base) / (hi - base || 1) * (h - fs * 5), room = (w - 180) / (n - 1);
     const wide = t => String(t).length * fs * .58, text = v => (s.prefix || "") + fmt(v) + (s.unit || "");
     const every = Math.ceil(Math.max(...s.labels.map(wide)) / (room - 14)), all = Math.max(...s.values.map(v => wide(text(v)))) < room - 10, peak = s.values.indexOf(hi);
     const d = s.values.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join(" "), uid = "clip" + sc.n;
     svg(g, "line", { x1: 60, x2: w - 60, y1: h - fs * 1.7, y2: h - fs * 1.7, stroke: C.soft, "stroke-width": 2, opacity: .5 });
     const cp = svg(svg(g, "defs"), "clipPath", { id: uid }), win = svg(cp, "rect", { x: 0, y: -40, width: 0, height: h + 80 });
+    const zero = lo < 0 ? Y(0) : h - fs * 1.7; // shade from zero, so gains and losses look different
+    if (lo < 0) svg(g, "line", { x1: 60, x2: w - 60, y1: zero, y2: zero, stroke: C.ink, "stroke-width": 3, opacity: .7 });
     if (base > 0) svg(g, "text", { x: w - 60, y: h - fs * 2, "text-anchor": "end", "font-size": 28, fill: C.soft }, `Scale starts at ${text(+base.toFixed(6))}`);
-    else svg(g, "path", { d: `${d} L${X(n - 1)} ${h - fs * 1.7} L${X(0)} ${h - fs * 1.7} Z`, fill: look.stroke || C.accent, opacity: .16, "clip-path": `url(#${uid})` });
+    else svg(g, "path", { d: `${d} L${X(n - 1)} ${zero} L${X(0)} ${zero} Z`, fill: look.stroke || C.accent, opacity: .16, "clip-path": `url(#${uid})` });
     svg(g, "path", { d, fill: "none", stroke: look.stroke || C.accent, "stroke-width": 9, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": `url(#${uid})` });
     const from = sc.when(0), to = Math.max(from + 1.2, sc.when(n - 1));
     sc.act(t => win.setAttribute("width", X(0) + (X(n - 1) - X(0) + 12) * seg(t, from, to - from, "linear") + (t > to ? 80 : 0)));

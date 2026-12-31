@@ -44,12 +44,12 @@ add("gates3d", (sc, s, body) => {
   const g = stage(), n = s.steps.length, gap = tall ? 2.4 : 3.5, X = i => (i - (n - 1) / 2) * gap, stop = s.stop ? s.stop - 1 : -1;
   const pos = i => tall ? [0, 0, -X(i) * 1.5] : [X(i), 0, 0];
   const gates = s.steps.map((x, i) => { const d = typeof x === "string" ? { label: x } : x, m = matter(C.accent, { emissive: C.accent, emissiveIntensity: .12 }), [px, , pz] = pos(i); const ring = mesh(g, new THREE.TorusGeometry(1.15, .13, 24, 90), m, px, 1.3, pz); if (!tall) ring.rotation.y = .75 - px * .05; mesh(g, new THREE.CylinderGeometry(.5, .62, .18, 48), matter(C.card), px, .09, pz); return { m, at: sc.when(i), lab: tag(body, d.label, d.note), px, pz }; });
-  gates.forEach(q => { q.lab.style.width = (tall ? 330 : 1560 / n - 30) + "px"; });
+  gates.forEach(q => { q.lab.style.width = (tall ? 330 : Math.min(400, 1560 / n - 30)) + "px"; });
   const token = mesh(g, new THREE.IcosahedronGeometry(.44, 1), matter(C.ink, { flatShading: true, metalness: .4 })), warm = new THREE.Color(C.warn), cool = new THREE.Color(C.accent), done = new THREE.Color(C.ink);
   return { scene: g, draw(t) {
     let p = -1; gates.forEach((q, i) => { if (stop < 0 || i <= stop) p += seg(t, q.at - .1, .8, "io") * (i === stop ? .82 : 1); }); if (stop < 0) p += seg(t, sc.talkEnd - .2, .8, "io") * .6;
     const drift = (t - sc.start) * .12;
-    if (tall) aim(4.4 + drift, 8.6, 16.4, 1.1, .6, 0); else aim(-1.4 + drift, 3.3, Math.max(11, ((n - 1) * gap + 3.6) * .95), 0, 1.35, 0);
+    if (tall) aim(4.4 + drift, 8.6, 16.4, 1.1, .6, 0); else aim(-1.4 + drift, 3.3, Math.max(12.5, ((n - 1) * gap + 3.6) * .95), 0, 1.35, 0);
     const held = stop >= 0 && t > gates[stop].at + .6, shake = held ? Math.sin(t * 22) * .05 * Math.exp(-(t - gates[stop].at - .6) * 1.5) : 0;
     token.position.set(tall ? 0 : X(0) + p * gap + shake, 1.3 + Math.sin(t * 2.2) * .06, tall ? -(X(0) + p * gap) * 1.5 : 0); token.rotation.set(t * .7, t * .9, 0);
     gates.forEach((q, i) => { const lit = p >= i - .25, c = i === stop && held ? warm : lit ? cool : cool; q.m.color.copy(c); q.m.emissive.copy(c); q.m.emissiveIntensity = i === stop && held ? .9 : lit ? .55 : .06; if (tall) place(body, q.lab, 3.1, 1.3, q.pz, clamp((t - q.at + .2) * 4)); else place(body, q.lab, q.px, 3.35, 0, clamp((t - q.at + .2) * 4)); q.lab.classList.toggle("bad", i === stop && held); });

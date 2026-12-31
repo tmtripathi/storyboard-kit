@@ -67,7 +67,12 @@ if ($Voices -ne 'none') {
         New-Item -ItemType Directory -Force $folder | Out-Null
         if (-not (Test-Path $file) -and $GetModels) {
             Write-Host "== Downloading $(Split-Path $file -Leaf)"
-            $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest $m[1] -OutFile "$file.part" -UseBasicParsing; Move-Item "$file.part" $file
+            $ProgressPreference = 'SilentlyContinue'
+            foreach ($try in 1..3) {
+                try { Invoke-WebRequest $m[1] -OutFile "$file.part" -UseBasicParsing; break }
+                catch { if ($try -eq 3) { throw }; Write-Host "   connection lost, trying again"; Start-Sleep 5 }
+            }
+            Move-Item "$file.part" $file -Force
         }
         if ((Test-Path $file) -and (Get-FileHash $file).Hash -ne $m[2].ToUpper()) { throw "$file is not the file this kit was tested with. Delete it and get it again." }
     }
