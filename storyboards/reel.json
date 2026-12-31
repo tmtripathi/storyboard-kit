@@ -1,0 +1,280 @@
+{
+  "style": "corporate",
+  "brand": "BAT",
+  "badge": "Voice and tone samples",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "calm",
+      "sub": "Voice af_heart. Good for definitions, reassurance.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "calm",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "warm",
+      "sub": "Voice af_heart. Good for openings, client advice.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "warm",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "neutral",
+      "sub": "Voice af_heart. Good for process steps, facts.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "neutral",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "confident",
+      "sub": "Voice af_heart. Good for results, recommendations.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "confident",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "happy",
+      "sub": "Voice af_heart. Good for good news, team wins.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "happy",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "excited",
+      "sub": "Voice af_heart. Good for launches, growth moments.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "excited",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "serious",
+      "sub": "Voice af_heart. Good for risk, controls.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "serious",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "sad",
+      "sub": "Voice af_heart. Good for losses, lessons learned.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "sad",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "urgent",
+      "sub": "Voice af_heart. Good for deadlines, incidents, anger.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "urgent",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "TONE",
+      "title": "hushed",
+      "sub": "Voice af_heart. Good for closing line, suspense.",
+      "narration": [
+        {
+          "text": "Your assets are protected, every single day.",
+          "tone": "hushed",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "me",
+      "sub": "Your own voice",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "me"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "af_heart",
+      "sub": "American, female",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "af_heart"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "af_bella",
+      "sub": "American, female",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "af_bella"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "af_nicole",
+      "sub": "American, female",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "af_nicole"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "af_sarah",
+      "sub": "American, female",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "af_sarah"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "am_michael",
+      "sub": "American, male",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "am_michael"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "am_fenrir",
+      "sub": "American, male",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "am_fenrir"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "am_puck",
+      "sub": "American, male",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "am_puck"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "bf_emma",
+      "sub": "British, female",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "bf_emma"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "bm_george",
+      "sub": "British, male",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "bm_george"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "VOICE",
+      "title": "bm_fable",
+      "sub": "British, male",
+      "narration": [
+        {
+          "text": "Good morning. This is how I sound when I tell your story.",
+          "tone": "warm",
+          "voice": "bm_fable"
+        }
+      ]
+    }
+  ]
+}
