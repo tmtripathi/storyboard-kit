@@ -24,3 +24,9 @@
 
 **Podcast**
 > Write a two-voice conversation on <topic>, about 3 minutes, one point per scene.
+
+## Full film prompts
+Paste a whole file into a new chat opened in this folder.
+
+- [Custody explained](prompts/custody.md)
+- [Why trades fail to settle](prompts/settlement.md)
