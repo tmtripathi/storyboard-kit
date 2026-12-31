@@ -4,7 +4,7 @@ Write a short storyboard file and get a narrated video, a vertical reel or a pod
 Built to be used with Claude Code: open this folder, give a brief, approve the script, get the film.
 
 - **Four outputs:** explainer (16:9), short video, reel (9:16), podcast with transcript and subtitles.
-- **20 scene types:** flows, decision paths, timelines, tables, seven kinds of chart, three 3D scenes, and your own.
+- **20 scene types:** flows, decision paths, timelines, tables, six kinds of chart, three 3D scenes, and your own.
 - **Seven styles** that differ in layout, movement and charts, not only in colour.
 - **Voices:** 10 tones, 10 preset voices, or a copy of your own. Items appear on screen as the voice names them.
 - **Local and open source:** no account, no subscription, no web access once it is installed.

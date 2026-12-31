@@ -17,7 +17,7 @@ A practical checklist, not legal advice.
 
 These are needed **once**, during setup. Nothing is needed from the internet afterwards.
 
-Disk: about 0.2 GB for video only, 1 GB with Kokoro, 6 GB with Chatterbox, 10 GB with NVIDIA support. 16 GB of memory is workable, 32 GB is comfortable.
+Disk: about 0.2 GB for video only, 1 GB with Kokoro, 6 GB with Chatterbox, 10 GB with NVIDIA support. Tested with 32 GB of memory; less should work, but films more slowly (not tested).
 
 **Already have some of these?** Copy `kit.config.example.json` to `kit.config.json`, keep the lines you need, and point them at the existing browser, FFmpeg, Python environments or model folders.
 

@@ -60,10 +60,20 @@ const look = async (browser, n) => {
   } catch (e) { errors.push(`the page stopped: ${String(e.message || e).split("\n")[0]}`); }
   out.problems.push(...new Set(errors));
 };
+const open = async () => { // Edge sometimes gives up when another copy starts at the same moment, so try again with a fresh profile
+  for (let attempt = 1; ; attempt++) {
+    try { return await puppeteer.launch({ executablePath: job.browser, headless: true, args: ARGS, protocolTimeout: 30000 }); }
+    catch (e) {
+      if (attempt === 5) { console.error(`The browser did not start after 5 tries: ${String(e.message).split("\n")[0]}`); process.exit(1); }
+      if (job.log) console.error(`browser start ${attempt} failed`);
+      await new Promise(ok => setTimeout(ok, 500 * attempt + 100 * (process.pid % 10)));
+    }
+  }
+};
 let next = 0;
 await Promise.all(Array.from({ length: Math.min(job.workers || 2, job.pages.length) }, async () => {
   while (next < job.pages.length) { // a browser of its own for each page: tabs that share one hold each other up
-    const n = next++, browser = await puppeteer.launch({ executablePath: job.browser, headless: true, args: ARGS, protocolTimeout: 30000 });
+    const n = next++, browser = await open();
     try { await look(browser, n); } finally { await browser.close(); }
   }
 }));
