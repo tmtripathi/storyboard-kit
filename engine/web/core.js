@@ -87,7 +87,8 @@ window.Kit = (() => {
     if (hk <= .5) problems.push({ scene: sc.n, text: "the title is too long, even at the smallest size. Shorten it." });
     if (!body) return;
     let k = most;
-    const bad = () => outside(body) || [...body.querySelectorAll(".fit")].some(wide);
+    const used = () => { const b = [...body.children].map(n => box(n, body)); return Math.max(...b.map(x => x.b)) - Math.min(...b.map(x => x.y)); };
+    const bad = () => (k > 1 && used() > body.clientHeight * .86) || outside(body) || [...body.querySelectorAll(".fit")].some(wide);
     inner.style.setProperty("--k", k);
     while (k > .62 && bad()) { k -= .04; inner.style.setProperty("--k", k); }
     if (bad()) problems.push({ scene: sc.n, text: "the content does not fit, even at the smallest readable size. Shorten the text or split the scene." });

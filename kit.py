@@ -123,7 +123,7 @@ def cmd_render(args, draft=False):
     print(f"  voices: {engine}")
     audio_only = board["format"] == "podcast" and not args.video
     out, made = prepare(board, name + "-draft" * draft, engine, .5 if draft else 1.0)
-    title = board["scenes"][0].get("title") or board["scenes"][0].get("text") or name
+    title = board.get("title") or name.replace("-", " ").replace("_", " ").capitalize()
     page.transcript(made, out, name, title)
     if board["format"] == "podcast":
         if engine == "silent":

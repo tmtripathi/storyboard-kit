@@ -53,7 +53,7 @@ def env():
     """Tracking and update checks off, no model downloads, and HyperFrames' project history kept inside this folder."""
     e = dict(os.environ, DO_NOT_TRACK="1", HYPERFRAMES_NO_TELEMETRY="1", HYPERFRAMES_NO_UPDATE_CHECK="1",
              HYPERFRAMES_HISTORY_ROOT=str(CACHE / "history"), HYPERFRAMES_FONT_CACHE_DIR=str(CACHE / "fonts"),
-             HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1",
+             HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1", TQDM_DISABLE="1",
              PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     if browser():
         e["HYPERFRAMES_BROWSER_PATH"] = str(browser())

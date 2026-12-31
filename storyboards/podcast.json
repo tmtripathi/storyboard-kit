@@ -1,0 +1,24 @@
+{
+  "about": "Worked example: the opening of a two-voice podcast. Short turns, one point in each scene, a question that leads to the next.",
+  "title": "The dividend that arrived twice",
+  "format": "podcast",
+  "style": "boardroom",
+  "brand": "BAT",
+  "badge": "AI voices. The story is invented",
+  "speakers": {"am_michael": "Michael", "bf_emma": "Emma"},
+  "scenes": [
+    {"title": "A nice surprise", "narration": [
+      {"voice": "am_michael", "tone": "warm", "text": "Emma, imagine a client opens their account, and the dividend is there. Twice."},
+      {"voice": "bf_emma", "tone": "happy", "text": "Lovely! For about an hour."},
+      {"voice": "am_michael", "tone": "happy", "text": "Only an hour?"},
+      {"voice": "bf_emma", "tone": "neutral", "text": "Until somebody checks what was expected against what arrived. That check has a dull name, reconciliation, and it's the hero of this story."}]},
+    {"title": "What the check does", "narration": [
+      {"voice": "am_michael", "tone": "neutral", "text": "So what are they actually comparing?"},
+      {"voice": "bf_emma", "tone": "neutral", "text": "Two numbers. How many shares the client held on the record date, times the dividend for each share. That should equal the cash."},
+      {"voice": "am_michael", "tone": "serious", "text": "And if it doesn't?"},
+      {"voice": "bf_emma", "tone": "calm", "text": "Then nobody spends it. We find out why first."}]},
+    {"title": "One thing to remember", "narration": [
+      {"voice": "am_michael", "tone": "confident", "text": "One thing to take away?", "pause": 0.5},
+      {"voice": "bf_emma", "tone": "warm", "text": "Good news that nobody expected is still a break. Check it."}]}
+  ]
+}

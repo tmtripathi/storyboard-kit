@@ -5,7 +5,7 @@ const { D, W, H, tall, C, look, clamp, lerp, seg, el, fmt, always, scene, scenes
 const canvas = document.getElementById("gl");
 canvas.width = W; canvas.height = H;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const camera = new THREE.PerspectiveCamera(tall ? 52 : 34, W / H, .1, 200), views = new Map();
 const light = (() => { const c = C.bg1.slice(1).match(/../g).map(x => parseInt(x, 16)); return c[0] + c[1] + c[2] > 420; })();
 

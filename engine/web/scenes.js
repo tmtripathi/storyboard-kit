@@ -27,12 +27,12 @@
     count(sc, n, s.value, at, { from: s.from ?? 0, prefix: s.prefix, unit: s.unit, dur: 1.5 });
   } });
 
-  scene("points", { grow: 1.35, build(sc, s, body) {
-    const list = el(body, "div", "points"), n = s.items.length; list.style.setProperty("--n", tall ? 1 : n <= 3 ? n : n === 4 ? 2 : 3);
+  scene("points", { grow: 1.6, build(sc, s, body) {
+    const list = el(body, "div", "points"), n = s.items.length; list.dataset.n = tall ? 1 : n <= 3 ? n : n === 4 ? 2 : 3; list.style.setProperty("--n", list.dataset.n);
     s.items.forEach((x, i) => { const c = enter(labelled(list, "item", x, i), sc.when(i)); c.style.setProperty("--i", i); });
   } });
 
-  scene("flow", { grow: 1.3, build(sc, s, body) {
+  scene("flow", { grow: 1.6, build(sc, s, body) {
     const row = el(body, "div", "flow"), n = s.steps.length, cols = tall ? 1 : n <= 4 ? n : Math.ceil(n / 2);
     row.style.setProperty("--n", cols); sc.cols = cols;
     sc.steps = s.steps.map((x, i) => enter(labelled(row, "node", x, i), sc.when(i)));
@@ -61,7 +61,7 @@
     sc.pills.map(p => box(p, body)).forEach((p, k) => wire(sc, g, `M${q.cx} ${q.b + 6} V${(q.b + p.y) / 2} H${p.cx} V${p.y - 12}`, sc.when(k ? second : first) - .45, { color: look.stroke || (k ? C.accent2 : C.accent), dots: 1 }));
   } });
 
-  scene("timeline", { grow: 1.2, build(sc, s, body) {
+  scene("timeline", { grow: 1.4, build(sc, s, body) {
     const row = el(body, "div", "timeline"); row.style.setProperty("--n", s.events.length);
     sc.dots = s.events.map((e, i) => {
       const c = el(row, "div", "event" + (e.flag ? " flag" : "")), at = sc.when(i);
@@ -83,7 +83,7 @@
     if (s.verdict) enter(el(body, "div", "verdict fit", s.verdict), sc.when(2));
   } });
 
-  scene("table", { grow: 1.2, build(sc, s, body) {
+  scene("table", { grow: 1.4, build(sc, s, body) {
     const t = el(body, "div", "table"); t.style.setProperty("--n", s.columns.length);
     const head = enter(el(t, "div", "tr th"), sc.start + .3); s.columns.forEach(c => el(head, "div", "td fit", c));
     s.rows.forEach((r, i) => { const row = enter(el(t, "div", "tr" + (s.highlight === i + 1 ? " hi" : "")), sc.when(i)); r.forEach(c => { const x = String(c), bad = x.startsWith("!"); el(row, "div", "td fit" + (bad ? " bad" : /^[-+$\u20ac\u00a3]?[\d.,]+\s?[%a-zA-Z]{0,3}$/.test(x) ? " figure-cell" : ""), bad ? x.slice(1) : x); }); });

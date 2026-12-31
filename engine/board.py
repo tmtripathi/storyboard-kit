@@ -36,7 +36,7 @@ TYPES = {
     "custom": {"module": ("text", True), "data": ("any", False), "items": ("texts", False, 1, 40)},
 }
 COMMON = {"type", "title", "kicker", "narration", "hold", "source", "note", "cues"}
-BOARD = {"format", "style", "brand", "badge", "scenes", "speakers", "engine", "social", "lights", "fallback_voice", "about"}
+BOARD = {"title", "format", "style", "brand", "badge", "scenes", "speakers", "engine", "social", "lights", "fallback_voice", "about"}
 LINE = {"text", "voice", "tone", "say", "take", "pause", "audio", "tempo"}
 REEL_MAX = {"points": 5, "flow": 5, "timeline": 5, "table": 7, "bars": 6, "line": 7, "race": 6, "bars3d": 5, "gates3d": 4}
 FIGURES = {"number", "bars", "line", "race", "share", "radar", "bars3d", "table"}

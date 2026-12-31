@@ -7,7 +7,7 @@
   "scenes": [
     {"type": "title", "kicker": "Asset servicing", "title": "How a dividend reaches the client", "sub": "A two-minute guide for new joiners"},
     {"type": "statement", "text": "One late instruction can delay a whole chain of trades."},
-    {"type": "number", "prefix": "", "value": 97.4, "unit": "%", "label": "of instructions matched on the first day"},
+    {"type": "number", "value": 97.4, "unit": "%", "label": "of instructions matched on the first day"},
     {"type": "points", "title": "What a custodian does", "items": [{"label": "Safekeeping", "note": "Holds the assets"}, {"label": "Settlement", "note": "Exchanges cash and shares"}, {"label": "Income", "note": "Collects dividends and interest"}]},
     {"type": "flow", "title": "From announcement to payment", "steps": [{"label": "Announce", "note": "Issuer sets the terms"}, {"label": "Notify", "note": "Clients are told"}, {"label": "Reconcile", "note": "Positions are agreed"}, {"label": "Pay", "note": "Cash is credited"}]},
     {"type": "decision", "title": "Who fixes the break?", "question": "Can we fix it ourselves?", "yes": {"label": "Yes: we act", "items": ["Correct our own error", "Re-send the message", "Chase the counterparty"]}, "no": {"label": "No: ask the client", "items": ["Quantity differs", "Instruction missing"]}},

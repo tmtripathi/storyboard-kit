@@ -71,7 +71,7 @@ def mix(clips, total, out, target):
     raw = out / "audio/mix-raw.wav"
     write(raw, track, rate)
     if any(c["wav"] for c in clips):
-        ffmpeg("-i", raw, "-af", f"loudnorm=I={target}:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", out / "audio/mix.wav")
+        ffmpeg("-i", raw, "-af", f"aformat=channel_layouts=stereo,loudnorm=I={target}:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "pcm_s16le", out / "audio/mix.wav")
         raw.unlink()
     else:
         raw.replace(out / "audio/mix.wav")
@@ -122,10 +122,10 @@ def write_page(board, out, spoken, name, scale=1.0):
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><title>{e(name)}</title>
 <meta name="viewport" content="width={int(w * scale)}, height={int(h * scale)}">
-<link rel="stylesheet" href="kit.css"></head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="kit.css"></head>
 <body style="width:{int(w * scale)}px;height:{int(h * scale)}px">
 <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="{total}" data-width="{int(w * scale)}" data-height="{int(h * scale)}" style="width:{int(w * scale)}px;height:{int(h * scale)}px">
-<div id="stage" class="clip stage {board['style']} {shape}" data-start="0" data-duration="{total}" data-track-index="0" style="width:{w}px;height:{h}px;transform:scale({scale});--brandroom:{min(560, room):.0f}px;{theme}">
+<div id="stage" class="stage {board['style']} {shape}" style="width:{w}px;height:{h}px;transform:scale({scale});--brandroom:{min(560, room):.0f}px;{theme}">
 <div id="bg" data-layout-ignore></div><canvas id="gl" data-layout-ignore style="visibility:hidden"></canvas>
 <div id="film"></div><div id="sweep" data-layout-ignore></div>
 <div id="mark"><div id="brand">{e(board.get('brand', ''))}</div><div id="badge">{e(board.get('badge', ''))}</div></div><div id="clock"></div>

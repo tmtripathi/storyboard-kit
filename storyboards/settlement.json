@@ -1,0 +1,27 @@
+{
+  "about": "Worked example: a 90-second explainer. The custodian is fictional and every figure is illustrative. Open it to see how a brief becomes scenes.",
+  "title": "Why trades fail to settle",
+  "format": "wide",
+  "style": "corporate",
+  "brand": "BAT",
+  "badge": "Fictional. Figures are illustrative",
+  "scenes": [
+    {"type": "custom", "module": "scenes/rings3d.js", "title": "Why do some trades fail to settle?", "items": ["fail to settle", "with our clients"], "data": {"left": "Securities", "right": "Cash", "miss": true},
+     "narration": [{"voice": "me", "tone": "warm", "text": "Why do some trades fail to settle? And what can we do, with our clients, to stop it?"}]},
+    {"type": "gates3d", "title": "Every trade takes four steps", "steps": ["Instruction", "Matching", "Positioning", "Settlement"],
+     "narration": [{"voice": "bf_emma", "tone": "neutral", "text": "Every trade takes four steps. The client's instruction arrives. It's matched with the counterparty's. We position the securities and the cash. Then the two sides swap, and it settles."}]},
+    {"type": "bars", "title": "Client instruction problems are 63%", "labels": ["Late or missing", "Details differ", "Securities short", "Cash or credit", "Account details", "Other"], "values": [28, 24, 19, 12, 11, 6], "unit": "%", "highlight": "Late or missing", "source": "Illustrative figures",
+     "narration": [{"voice": "bf_emma", "tone": "neutral", "text": "So where does it go wrong? Late or missing instructions lead, then details that don't match. Add outdated account details, and client instruction problems are 63 percent of fails.", "say": "So where does it go wrong? Late or missing instructions lead, then details that don't match. Add outdated account details, and client instruction problems are sixty-three percent of fails."}]},
+    {"type": "balance3d", "title": "One trade, breaking", "left": {"label": "Our client", "value": "10,000 shares", "weight": 10}, "right": {"label": "Counterparty", "value": "1,000 shares", "weight": 1}, "verdict": "Cannot match",
+     "narration": [{"voice": "am_fenrir", "tone": "urgent", "text": "Here's one breaking. Our client instructs 10,000 shares. The counterparty says 1,000. And the account details are out of date. It can't match, and the cut-off is getting closer.", "say": "Here's one breaking. Our client instructs ten thousand shares. The counterparty says one thousand. And the account details are out of date. It can't match, and the cut-off is getting closer."}]},
+    {"type": "points", "title": "We can see it coming", "items": ["Match status", "Time to cut-off", "Missing securities or cash", "Details that differ", "Repeat patterns"],
+     "narration": [{"voice": "bf_emma", "tone": "calm", "text": "We can see it coming. Live checks watch match status, time to cut-off, missing securities or cash, details that differ from our records, and repeat patterns."}]},
+    {"type": "decision", "title": "Who fixes it?", "question": "Can we fix it ourselves?", "yes": {"label": "Yes: we act", "items": ["Correct our own errors", "Re-send rejected messages", "Chase the counterparty", "Move linked holdings", "Settle part, or borrow"]}, "no": {"label": "No: we ask the client", "items": ["Quantity, price or date", "Instruction missing", "Funding or securities", "Account details"]},
+     "narration": [{"voice": "bm_george", "tone": "calm", "text": "Some of it we fix ourselves. We correct our own errors, re-send rejected messages, chase the counterparty, and move holdings between linked accounts. If it's pre-agreed, we settle part, or borrow."},
+       {"voice": "bm_george", "tone": "confident", "text": "We go to the client when the quantity, price or date differs, an instruction is missing, funding or securities haven't arrived, or account details need confirming."}]},
+    {"type": "points", "title": "Five things that help", "items": [{"label": "Instruct on trade date"}, {"label": "Keep account details current"}, {"label": "Fund early"}, {"label": "Agree standing permissions"}, {"label": "Answer queries quickly"}],
+     "narration": [{"voice": "me", "tone": "warm", "text": "Five things help. Instruct on trade date. Keep account details current. Fund early. Agree standing permissions. And answer our queries quickly."}]},
+    {"type": "custom", "module": "scenes/rings3d.js", "title": "Prevent. Detect. Fix.", "items": ["Prevent", "Detect", "Fix"], "data": {"left": "Securities", "right": "Cash"},
+     "narration": [{"voice": "me", "tone": "confident", "text": "Prevent. Detect. Fix. That's how more trades settle on time."}]}
+  ]
+}
