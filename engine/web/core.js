@@ -76,7 +76,12 @@ window.Kit = (() => {
   const words = (sc, node, text, at, gap = .09) => { node.textContent = ""; text.split(/\s+/).forEach((w, i) => { enter(el(node, "span", "w", w), at + i * gap); node.append(" "); }); };
 
   /* ---------- text that always fits ---------- */
-  const wide = n => n.scrollWidth > n.clientWidth + 2; // a word longer than its box
+  const spill = n => { // a word that runs into the padding, which scrollWidth does not report
+    const css = getComputedStyle(n); if (css.display.startsWith("inline") || ![...n.childNodes].some(c => c.nodeType === 3 && c.data.trim())) return false;
+    const text = document.createRange(); text.selectNodeContents(n);
+    return text.getBoundingClientRect().width / D.scale > n.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) + 4;
+  };
+  const wide = n => n.scrollWidth > n.clientWidth + 2 || (n.classList.contains("fit") && [n, ...n.querySelectorAll("*")].some(spill)); // a word longer than its box
   const outside = body => [...body.children, ...body.querySelectorAll(".fit,.tr")].some(n => { if (n.ownerSVGElement !== undefined) return false; const b = box(n, body); return b.x < -2 || b.y < -2 || b.r > body.clientWidth + 2 || b.b > body.clientHeight + 2; });
   const fit = (sc, most) => {
     const inner = sc.inner, head = sc.head, body = sc.body, room = inner.clientHeight;

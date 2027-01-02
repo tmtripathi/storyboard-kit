@@ -47,7 +47,7 @@ Then check the result:
 python kit.py doctor
 ```
 
-By hand you should also delete `node_modules\hyperframes\dist\vendor\npm` and `node_modules\hyperframes\dist\skills\media-use`. They hold GSAP and stock sounds, which are not open source. The kit does not use them, and `setup.ps1` removes them for you.
+By hand you should also delete `vendor\npm`, `studio` and `skills\media-use` from `node_modules\hyperframes\dist`. They hold GSAP and stock sounds, which are not open source. The kit does not use them, and `setup.ps1` removes them for you.
 
 ## 3. What leaves the PC
 

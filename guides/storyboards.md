@@ -26,7 +26,7 @@ A storyboard is one JSON file. `python kit.py check FILE` explains every mistake
 | `speakers` | Podcast names: `{"am_michael": "Michael"}` |
 | `engine` | Force `chatterbox`, `kokoro`, `windows` or `silent`. Leave out for the best one on this PC |
 | `fallback_voice` | Who speaks for `me` when there is no recording. Default `am_michael` |
-| `lights` | `true` adds moving light rays to any style (always on in `future`) |
+| `lights` | `true` adds moving light rays to any style. `future` has them unless you set `false`, which also removes its glow |
 | `social` | `true` on a reel keeps text clear of the buttons that social apps draw. Leave out for internal use |
 | `about` | A note to yourself. Never shown |
 

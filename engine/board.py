@@ -39,11 +39,40 @@ COMMON = {"type", "title", "kicker", "narration", "hold", "source", "note", "cue
 BOARD = {"title", "format", "style", "brand", "badge", "scenes", "speakers", "engine", "social", "lights", "fallback_voice", "about"}
 LINE = {"text", "voice", "tone", "say", "take", "pause", "audio", "tempo"}
 REEL_MAX = {"points": 5, "flow": 5, "timeline": 5, "table": 7, "bars": 6, "line": 7, "race": 6, "bars3d": 5, "gates3d": 4}
+TEXTS = ("title", "kicker", "source", "note")
 FIGURES = {"number", "bars", "line", "race", "share", "radar", "bars3d", "table"}
 
 
 class BoardError(Exception):
     """All problems found in a storyboard."""
+
+
+def check_line(here, line, say):
+    for k in ("say", "audio"):
+        if k in line and not (isinstance(line[k], str) and line[k].strip()):
+            say(f'{here}: "{k}" must be text in quotes.')
+    for k, low in (("pause", 0), ("tempo", .5)):
+        if k in line and not (is_number(line[k]) and low <= line[k] <= (2 if k == "tempo" else 60)):
+            say(f'{here}: "{k}" must be a plain number from {low} to {2 if k == "tempo" else 60}.')
+    if "take" in line and not (isinstance(line["take"], int) and is_number(line["take"]) and line["take"] > 0):
+        say(f'{here}: "take" must be a whole number, 1 or more.')
+
+
+def check_extras(where, scene, say, warn):
+    """Fields that any scene may have, and values that are well formed but make no sense."""
+    for k in TEXTS:
+        if k in scene and not isinstance(scene[k], str):
+            say(f'{where}: "{k}" must be text in quotes.')
+    if "hold" in scene and not (is_number(scene["hold"]) and scene["hold"] >= 0):
+        say(f'{where}: "hold" must be a plain number of seconds, for example 1.5.')
+    if "cues" in scene and not (isinstance(scene["cues"], list) and all(c is None or (is_number(c) and c >= 0) for c in scene["cues"])):
+        say(f'{where}: "cues" must be a list of seconds, for example [0.5, null, 4].')
+    for k, things, what in (("stop", "steps", "gate"), ("highlight", "rows", "row")):
+        if k in scene and isinstance(scene.get(things), list) and is_number(scene[k]) and not (scene[k] in range(1, len(scene[things]) + 1)):
+            say(f'{where}: "{k}" is {scene[k]}, but must be the number of a {what}, from 1 to {len(scene[things])}.')
+    values = scene.get("values")
+    if scene["type"] == "share" and scene.get("unit") == "%" and isinstance(values, list) and all(map(is_number, values)) and abs(sum(values) - 100) > .11:
+        warn(f"{where}: the shares add up to {round(sum(values), 2):g}%, not 100%. Check the figures.")
 
 
 def near(word, options):
@@ -139,6 +168,18 @@ def load(path):
         say(f'"style" is "{style}".{near(style, PRESETS["styles"])}')
     if board.get("engine") and board["engine"] not in ("chatterbox", "kokoro", "windows", "silent"):
         say(f'"engine" is "{board["engine"]}".{near(board["engine"], ("chatterbox", "kokoro", "windows", "silent"))}')
+    for k in ("title", "brand", "badge"):
+        if k in board and not isinstance(board[k], str):
+            say(f'Top level: "{k}" must be text in quotes.')
+    for k in ("lights", "social"):
+        if k in board and not isinstance(board[k], bool):
+            say(f'Top level: "{k}" must be true or false, without quotes.')
+    voices = [v for v in PRESETS["voices"] if v != "me"]
+    if "fallback_voice" in board and board["fallback_voice"] not in voices:
+        say(f'"fallback_voice" is "{board["fallback_voice"]}".{near(board["fallback_voice"], voices)}')
+    names = board.get("speakers", {})
+    if not isinstance(names, dict) or not all(isinstance(v, str) for v in names.values()):
+        say('"speakers" must look like {"am_michael": "Michael"}.')
     scenes = board.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise BoardError("\n".join(errors + ['"scenes" must be a list with at least one scene.']))
@@ -164,6 +205,7 @@ def load(path):
             if fmt == "reel" and kind in REEL_MAX and len(spec) > 3 and spec[3] > REEL_MAX[kind]:
                 spec = (*spec[:3], REEL_MAX[kind])
             check_field(where, name, spec, scene[name], scene, say)
+        check_extras(where, scene, say, warnings.append)
         if isinstance(scene.get("labels"), list) and isinstance(scene.get("values"), list) and len(scene["labels"]) != len(scene["values"]):
             say(f'{where}: {len(scene["labels"])} labels but {len(scene["values"])} values. They must match.')
         names = scene.get("labels", []) + [s.get("name") for s in scene.get("series", []) if isinstance(s, dict)] if isinstance(scene.get("labels"), list) else []
@@ -187,15 +229,16 @@ def load(path):
                 continue
             for k in set(line) - LINE:
                 say(f'{here}: "{k}" is not a field.{near(k, LINE)}')
+            check_line(here, line, say)
             if line.get("voice") and line["voice"] not in PRESETS["voices"]:
                 say(f'{here}: voice "{line["voice"]}" is unknown.{near(line["voice"], PRESETS["voices"])}')
             if line.get("tone") and line["tone"] not in PRESETS["tones"]:
                 say(f'{here}: tone "{line["tone"]}" is unknown.{near(line["tone"], PRESETS["tones"])}')
-            if line.get("audio") and not (ROOT / line["audio"]).exists():
+            if line.get("audio") and isinstance(line["audio"], str) and not (ROOT / line["audio"]).exists():
                 say(f'{here}: there is no recording {line["audio"]} (the path starts from the kit folder).')
             if len(line["text"].split()) > 60:
                 warnings.append(f"{here}: {len(line['text'].split())} words in one line. Split it: long lines sound flat and take longer to redo.")
-            if re.search(r"\d{4,}|\d,\d{3}", line.get("say") or line["text"]):
+            if re.search(r"\d{4,}|\d,\d{3}", str(line.get("say") or line["text"])):
                 warnings.append(f'{here}: has a long number. Add "say" with the number in words so the voice reads it correctly.')
     if errors:
         raise BoardError("\n".join(errors))

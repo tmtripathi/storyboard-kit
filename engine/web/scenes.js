@@ -168,7 +168,7 @@
   /* ---------- moving backgrounds ---------- */
   window.KitBackdrop = ({ always, scenes }) => {
     const bg = document.getElementById("bg");
-    if (name !== "future" && !D.lights) { if (name === "corporate") always.push(t => { bg.style.backgroundPosition = `${Math.sin(t * .1) * 60}px ${Math.cos(t * .08) * 40}px`; }); return; }
+    if (!D.lights) { if (name === "corporate") always.push(t => { bg.style.backgroundPosition = `${Math.sin(t * .1) * 60}px ${Math.cos(t * .08) * 40}px`; }); return; }
     const canvas = el(bg, "canvas"); canvas.width = W / 2; canvas.height = H / 2;
     const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true }); if (!gl) return;
     const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);

@@ -13,7 +13,7 @@ Checked on 31 December 2026 from the licence each installed package declares. Ve
 ## Always installed (npm)
 | Item | Version | Licence | Note |
 |---|---|---|---|
-| HyperFrames | 0.10.82 | Apache-2.0 | Films the page. Ships GSAP and Pixabay sounds, which are **not** open source: setup deletes them |
+| HyperFrames | 0.10.82 | Apache-2.0 | Films the page. Ships GSAP (on its own and inside its editor, `dist/studio`) and Pixabay sounds, which are **not** open source: setup deletes all three |
 | three.js | 0.188.0 | MIT | 3D |
 | puppeteer-core | 25.19.0 | Apache-2.0 | Drives the browser for checks |
 | sharp (through HyperFrames) | 0.35.6 | Apache-2.0, with libvips under LGPL-3.0 | Show legal |
@@ -49,7 +49,7 @@ Checked on 31 December 2026 from the licence each installed package declares. Ve
 | NVIDIA CUDA libraries, only with `-Gpu` | 12.4 | **NVIDIA terms, not open source** | Show legal, or leave out `-Gpu` |
 
 ## Left out on purpose
-- **GSAP:** free, but its licence is not open source. The kit has its own small animation core instead (`engine/web/core.js`).
+- **GSAP:** free, also for commercial use, but under Webflow's own [licence](https://gsap.com/community/standard-license/), which is not open source and bars its use in some no-code animation tools. The kit has its own small animation core instead (`engine/web/core.js`).
 - **Remotion:** companies need a paid licence.
 - **Motion Canvas:** open source, but a second way of filming with no clear gain here.
 - **Music and sound effects:** no source with a licence cleared for company use. Add your firm's own if it has some.
