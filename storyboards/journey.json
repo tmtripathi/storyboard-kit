@@ -1,0 +1,25 @@
+{
+  "about": "Worked example for the journey skill: one person, one goal, five stages, the low point, the change. The client and the events are invented.",
+  "title": "Opening an account, as the client lives it",
+  "format": "wide",
+  "style": "corporate",
+  "brand": "BAT",
+  "badge": "Fictional, for illustration",
+  "scenes": [
+    {"type": "statement", "text": "Maya needs an account before her fund can trade.",
+     "narration": [{"voice": "bf_emma", "tone": "warm", "text": "This is Maya. She needs an account open before her new fund can trade."}]},
+    {"type": "custom", "module": "scenes/journey.js", "title": "It starts well, then we go quiet", "items": ["asks", "send the documents", "waits", "same question", "account opens"], "note": "Invented example, not survey results",
+     "data": {"stages": [{"label": "Ask", "note": "One call", "feel": "good"}, {"label": "Documents", "note": "A long list", "feel": "mixed"}, {"label": "Wait", "note": "No news", "feel": "poor"}, {"label": "Repeat", "note": "Same question again", "feel": "bad"}, {"label": "Open", "note": "Ready to trade", "feel": "good"}]},
+     "narration": [{"voice": "bf_emma", "tone": "neutral", "text": "She asks, and it starts well. We send the documents to fill in. Then she waits, and hears nothing. Another team asks the same question again. At last, the account opens."}]},
+    {"type": "custom", "module": "scenes/journey.js", "title": "Where we lose her", "items": ["fourth step"],
+     "data": {"focus": 4, "stages": [{"label": "Ask", "feel": "good"}, {"label": "Documents", "feel": "mixed"}, {"label": "Wait", "feel": "poor"}, {"label": "Repeat", "feel": "bad"}, {"label": "Open", "feel": "good"}]},
+     "narration": [{"voice": "am_fenrir", "tone": "serious", "text": "The fourth step hurts most. She already answered that question, and now she doubts us."}]},
+    {"type": "compare", "title": "Behind the scenes", "left": {"heading": "What Maya sees", "rows": ["Silence", "The same question twice"]}, "right": {"heading": "What happens here", "rows": ["Two teams, two lists", "Nobody owns the update"]}, "verdict": "One request, no single owner",
+     "narration": [{"voice": "bm_george", "tone": "calm", "text": "Maya sees silence, then the same question twice. Behind it, two teams keep two lists, and nobody owns the update."}]},
+    {"type": "custom", "module": "scenes/journey.js", "title": "One owner, one list", "items": ["ask", "documents", "wait", "repeat", "open", "one owner"], "cues": [0.3, 0.4, 0.5, 0.6, 0.7, null], "note": "Invented example, not survey results",
+     "data": {"stages": [{"label": "Ask", "note": "One call", "feel": "good"}, {"label": "Documents", "note": "One shared list", "feel": "mixed", "next": "good"}, {"label": "Wait", "note": "An update each week", "feel": "poor", "next": "good"}, {"label": "Repeat", "note": "Asked only once", "feel": "bad", "next": "good"}, {"label": "Open", "note": "Ready to trade", "feel": "good", "next": "great"}]},
+     "narration": [{"voice": "bm_george", "tone": "confident", "text": "So we change two things. Maya gets one owner, who sends an update every week. And both teams work from one list."}]},
+    {"type": "statement", "text": "Ask once. Keep her posted.",
+     "narration": [{"voice": "bf_emma", "tone": "warm", "text": "Ask once. Keep her posted. That's the journey we want every client to have."}]}
+  ]
+}

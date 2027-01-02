@@ -23,7 +23,7 @@ You turn a short brief into a storyboard file, and `kit.py` turns that file into
 | An HTML film, or exporting one to MP4 | `guides/html-films.md` |
 | Something fails | `python kit.py doctor`, then `guides/troubleshooting.md` |
 
-Good models to copy: `storyboards/settlement.json` (explainer), `storyboards/podcast.json`, `storyboards/samples.json` (one of every scene).
+Good models to copy: `storyboards/settlement.json` (explainer), `storyboards/journey.json` (somebody's journey), `storyboards/podcast.json`, `storyboards/samples.json` (one of every scene).
 
 ## Rules
 - **Facts:** figures, dates and claims come from the user or a source they give. Never fill a gap with a plausible number. Label anything invented on screen with `badge`, and give real figures a `source`.

@@ -11,6 +11,9 @@ Open this folder in Claude Code. Claude shows you the script and waits for your 
 **Podcast**
 > Make a three-minute podcast on <topic>. Michael hosts, Emma explains. Use one real case from private/<file>, with the names removed.
 
+**Journey**
+> Storyboard the journey of <who> from <start> to <end>. Show where it goes wrong and what we will change. Use only the facts in private/<file>.
+
 **Incident review**
 > Style incident. Show what happened by the clock, why, how we detect it, what we fix ourselves and what we ask the client. Agreed facts only: private/<file>.
 
