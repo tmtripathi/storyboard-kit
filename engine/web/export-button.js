@@ -16,6 +16,8 @@ async function watch() {
   if (state.error) return say("Export failed: " + state.error);
   const r = state.result;
   if (r) say(`Done.\n${r.video} (${r.mb} MB)\nFor WhatsApp: ${r.share} (${r.share_mb} MB)` +
+    (r.one_file ? `\nOne HTML file, for a computer: ${r.one_file} (${r.one_mb} MB)` : "") +
+    (r.one_problems && r.one_problems.length ? "\nThe HTML file has problems: run python kit.py pack on this folder." : "") +
     (r.silent ? "\nThe video has no sound." : "") + (r.missing ? `\n${r.missing} lines have no recording and are silent.` : ""));
 }
 

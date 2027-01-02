@@ -1,11 +1,24 @@
-# HTML films and MP4 export
+# HTML films: one file, and MP4 export
 
-Work on a film as an HTML page, where words and movement can be changed and checked at once. When it is
-right, export it as an MP4 to send to people.
+Work on a film as an HTML page, where words and movement can be changed and checked at once.
+
+## Always deliver one HTML file
+**Every finished film is handed over as a single `.html` file with everything inside it.** It is small, sharp at
+any screen size (an MP4 is compressed, most at low resolution) and needs no server, internet or other files.
+
+    python kit.py pack FOLDER
+
+writes `FOLDER/export/<title>.html` and checks it on its own in a browser. `export` and `render` make it too.
+Do this without being asked, fix anything it reports, and give the user that file. Keep editing the folder,
+not the packed file, and pack again after a change. To pack well: load files by relative address from inside
+the film's folder, and name each recording or picture in full in the code (not built from pieces).
+
+The MP4 is still the one for phones and messaging apps, which often will not run an HTML file.
 
 ## Export
 | Command | Does |
 |---|---|
+| `python kit.py pack FOLDER` | Puts the whole film into one `.html` file |
 | `python kit.py studio FOLDER` | Opens the film with an **Export MP4** button on it |
 | `python kit.py export FOLDER` | Makes the MP4 without opening anything. `--draft` is quicker and smaller |
 

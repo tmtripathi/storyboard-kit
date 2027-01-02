@@ -21,6 +21,7 @@ You turn a short brief into a storyboard file, and `kit.py` turns that file into
 | Voices, tones, pronunciation, retakes | `guides/voices.md` |
 | No built-in scene fits | `guides/custom-scenes.md` |
 | An HTML film, or exporting one to MP4 | `guides/html-films.md` |
+| **Any finished film** | Also deliver it as one `.html` file: `python kit.py pack FOLDER` |
 | Something fails | `python kit.py doctor`, then `guides/troubleshooting.md` |
 
 Good models to copy: `storyboards/settlement.json` (explainer), `storyboards/podcast.json`, `storyboards/samples.json` (one of every scene).

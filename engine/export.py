@@ -1,4 +1,4 @@
-"""Turns an HTML film into an MP4 to share, and serves a film with an "Export MP4" button on it."""
+"""Turns an HTML film into an MP4 and a one-file HTML to share, and serves a film with an "Export MP4" button on it."""
 import array, json, os, shutil, subprocess, sys, threading, time, webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -91,9 +91,18 @@ def export(target, out=None, fps=30, draft=False, storage=None, seconds=None, pr
         tools.ffmpeg("-v", "error", "-y", "-i", out, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "medium",
                      "-crf", "26", "-maxrate", f"{ceiling}k", "-bufsize", f"{ceiling * 2}k", "-pix_fmt", "yuv420p",
                      "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", share)
-        return dict(video=str(out), share=str(share), seconds=round(info["duration"]), silent=not sound,
+        made = dict(video=str(out), share=str(share), seconds=round(info["duration"]), silent=not sound,
                     missing=info.get("missing", 0), errors=info.get("errors", []),
                     mb=round(out.stat().st_size / 1e6, 1), share_mb=round(share.stat().st_size / 1e6, 1))
+        if not seconds and not draft:  # every finished film also comes as one HTML file
+            progress("putting the film into one HTML file")
+            try:
+                import pack
+                one = pack.pack(folder / page)
+                made.update(page=pack.report(one), one_file=one["page"], one_mb=one["mb"], one_problems=one["problems"] or [])
+            except Exception as error:  # the video is made; this copy is extra
+                made.update(page=f"  note: the one-file HTML was not made: {error}")
+        return made
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

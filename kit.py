@@ -7,7 +7,8 @@
   python kit.py draft FILE             quick small video with a quick voice
   python kit.py render FILE            the finished MP4 (podcast: audio and transcript; add --video for a waveform video)
   python kit.py studio FOLDER          open an HTML film with an "Export MP4" button on it
-  python kit.py export FOLDER          make the MP4 of an HTML film (--draft: quicker, smaller)
+  python kit.py export FOLDER          make the MP4 of an HTML film (--draft: quicker, smaller), and the one-file HTML
+  python kit.py pack FOLDER            put an HTML film into one .html file that needs nothing else
   python kit.py catalogue              sample pictures of every style and scene; add --voices for sound samples
 
 Options: --engine chatterbox|kokoro|windows|silent   --style NAME   --video   --voices   --open
@@ -119,6 +120,15 @@ def film(out, target, draft):
         sys.exit(f"HyperFrames finished without a video. See {out / 'render.log'}")
 
 
+def one_file(folder):
+    """The same film as a single .html file, which stays sharp at any size and is much smaller than the video."""
+    import pack
+    try:
+        print(pack.report(pack.pack(folder)))
+    except Exception as e:  # the video is made; this copy is extra
+        print(f"  note: the one-file HTML was not made: {e}")
+
+
 def cmd_render(args, draft=False):
     began, board, name = time.time(), open_board(args), Path(args.file).stem
     engine = voice.choose(board, args.engine, draft)
@@ -138,6 +148,8 @@ def cmd_render(args, draft=False):
         target = out / f"{name}{'-draft' * draft}.mp4"
         film(out, target, draft)
         print(f"  video: {target}  ({made['total']:.0f} seconds)")
+        if not draft:
+            one_file(out)
         if args.open and os.name == "nt":
             os.startfile(target)
     print(f"  done in {time.time() - began:.0f} seconds")
@@ -204,7 +216,7 @@ def main():
         print(__doc__)
         return
     p = argparse.ArgumentParser(add_help=False, usage="python kit.py help")
-    p.add_argument("command", choices=["doctor", "new", "check", "frames", "draft", "render", "catalogue", "studio", "export"])
+    p.add_argument("command", choices=["doctor", "new", "check", "frames", "draft", "render", "catalogue", "studio", "export", "pack"])
     p.add_argument("file", nargs="?")
     p.add_argument("--format", choices=list(FORMATS), default="wide")
     p.add_argument("--engine", choices=["chatterbox", "kokoro", "windows", "silent"])
@@ -220,6 +232,14 @@ def main():
         return cmd_catalogue(args)
     if not args.file:
         sys.exit(f"Add a {'name' if args.command == 'new' else 'storyboard file'}, for example:  python kit.py {args.command} {'my-topic' if args.command == 'new' else 'storyboards/example.json'}")
+    if args.command == "pack":
+        import pack
+        try:
+            made = pack.pack(args.file)
+        except ValueError as e:
+            sys.exit(str(e))
+        print(pack.report(made))
+        sys.exit(1 if made["problems"] else 0)
     if args.command in ("studio", "export"):
         import export  # needs the kit's node_modules (setup.ps1)
         try:
@@ -231,6 +251,8 @@ def main():
         print(f"  video: {made['video']}  ({made['seconds']} seconds, {made['mb']} MB)\n  for WhatsApp: {made['share']}  ({made['share_mb']} MB)")
         if made["silent"]:
             print("  note: the video has no sound")
+        if made.get("page"):
+            print(made["page"])
         return
     args.name = args.file
     {"new": cmd_new, "check": cmd_check, "frames": lambda a: cmd_check(a, True), "draft": lambda a: cmd_render(a, True), "render": cmd_render}[args.command](args)
