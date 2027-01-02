@@ -47,6 +47,8 @@ Claude reads [CLAUDE.md](CLAUDE.md) and the [guides](guides), shows you the scri
 | `python kit.py frames FILE` | The same, with a picture of every scene |
 | `python kit.py draft FILE` | A quick half-size video with a quick voice |
 | `python kit.py render FILE` | The finished MP4, or the podcast audio (`--video` adds a waveform film) |
+| `python kit.py studio FOLDER` | Opens an HTML film with an **Export MP4** button ([guide](guides/html-films.md)) |
+| `python kit.py export FOLDER` | Makes the MP4 of an HTML film, plus a smaller copy for messaging |
 | `python kit.py catalogue --voices` | A page showing every style and scene, and every tone and voice |
 
 Try `python kit.py frames storyboards/settlement.json`.

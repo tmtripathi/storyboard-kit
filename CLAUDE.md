@@ -20,6 +20,7 @@ You turn a short brief into a storyboard file, and `kit.py` turns that file into
 | Custody, settlement, corporate actions, controls | `guides/custody-stories.md` |
 | Voices, tones, pronunciation, retakes | `guides/voices.md` |
 | No built-in scene fits | `guides/custom-scenes.md` |
+| An HTML film, or exporting one to MP4 | `guides/html-films.md` |
 | Something fails | `python kit.py doctor`, then `guides/troubleshooting.md` |
 
 Good models to copy: `storyboards/settlement.json` (explainer), `storyboards/podcast.json`, `storyboards/samples.json` (one of every scene).

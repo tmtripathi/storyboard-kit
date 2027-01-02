@@ -6,6 +6,8 @@
   python kit.py frames FILE            the same, plus a picture of every scene
   python kit.py draft FILE             quick small video with a quick voice
   python kit.py render FILE            the finished MP4 (podcast: audio and transcript; add --video for a waveform video)
+  python kit.py studio FOLDER          open an HTML film with an "Export MP4" button on it
+  python kit.py export FOLDER          make the MP4 of an HTML film (--draft: quicker, smaller)
   python kit.py catalogue              sample pictures of every style and scene; add --voices for sound samples
 
 Options: --engine chatterbox|kokoro|windows|silent   --style NAME   --video   --voices   --open
@@ -202,11 +204,13 @@ def main():
         print(__doc__)
         return
     p = argparse.ArgumentParser(add_help=False, usage="python kit.py help")
-    p.add_argument("command", choices=["doctor", "new", "check", "frames", "draft", "render", "catalogue"])
+    p.add_argument("command", choices=["doctor", "new", "check", "frames", "draft", "render", "catalogue", "studio", "export"])
     p.add_argument("file", nargs="?")
     p.add_argument("--format", choices=list(FORMATS), default="wide")
     p.add_argument("--engine", choices=["chatterbox", "kokoro", "windows", "silent"])
     p.add_argument("--style")
+    p.add_argument("--draft", action="store_true")
+    p.add_argument("--seconds", type=float)  # export only the start, to try it out
     for flag in ("--video", "--voices", "--open"):
         p.add_argument(flag, action="store_true")
     args = p.parse_args()
@@ -216,6 +220,18 @@ def main():
         return cmd_catalogue(args)
     if not args.file:
         sys.exit(f"Add a {'name' if args.command == 'new' else 'storyboard file'}, for example:  python kit.py {args.command} {'my-topic' if args.command == 'new' else 'storyboards/example.json'}")
+    if args.command in ("studio", "export"):
+        import export  # needs the kit's node_modules (setup.ps1)
+        try:
+            if args.command == "studio":
+                return export.studio(args.file)
+            made = export.export(args.file, draft=args.draft, seconds=args.seconds, progress=lambda m: print(" ", m, flush=True))
+        except ValueError as e:
+            sys.exit(str(e))
+        print(f"  video: {made['video']}  ({made['seconds']} seconds, {made['mb']} MB)\n  for WhatsApp: {made['share']}  ({made['share_mb']} MB)")
+        if made["silent"]:
+            print("  note: the video has no sound")
+        return
     args.name = args.file
     {"new": cmd_new, "check": cmd_check, "frames": lambda a: cmd_check(a, True), "draft": lambda a: cmd_render(a, True), "render": cmd_render}[args.command](args)
 
