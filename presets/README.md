@@ -14,6 +14,8 @@ The settings live in `presets.json`. See them all with `python kit.py catalogue 
 | `future` | strategy, roadmaps, openings, innovation | indigo to violet with live light rays and a horizon grid, glowing outlines, items climbing in steps | items fly forward in depth, the camera zooms through each scene |
 | `incident` | failures, risk, controls, lessons learned, monitoring | near-black control room, monospaced labels, status bar with a running clock, log rows, segmented bars | rows switch on like a console, a short glitch between scenes |
 
+`"lights": false` in a storyboard gives `future` without rays, grid or glow. `"lights": true` adds rays to any other style.
+
 Three older styles were too similar and now point to a neighbour: `client` to `corporate`, `serene` to `boardroom`, `scifi` to `incident`.
 
 ## Tones

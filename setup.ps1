@@ -34,7 +34,7 @@ Invoke-Step 'Video tools' { npm ci --ignore-scripts --no-audit --no-fund @regist
 Write-Host '== Removing GSAP and stock sound effects from HyperFrames (not open source, not used)'
 $dist = 'node_modules\hyperframes\dist'
 Get-ChildItem "$dist\vendor\npm" -Directory -Filter 'gsap@*' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
-if (Test-Path "$dist\skills\media-use") { Remove-Item "$dist\skills\media-use" -Recurse -Force }
+foreach ($extra in "$dist\skills\media-use", "$dist\studio") { if (Test-Path $extra) { Remove-Item $extra -Recurse -Force } } # studio is HyperFrames' own editor, with GSAP built in
 
 if ($Voices -ne 'none') {
     Invoke-Step 'Python folder for voices' { python -m venv .venv }

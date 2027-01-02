@@ -30,6 +30,9 @@ const audit = () => {
   for (const { text, r, p } of shown) {
     if (r.left < root.left - 1 || r.right > root.right + 1 || r.top < root.top - 1 || r.bottom > root.bottom + 1) found.push(`"${text}" runs off the screen`);
     const size = parseFloat(getComputedStyle(p).fontSize); if (size < 21.9 && !p.closest("svg")) found.push(`"${text}" is only ${Math.round(size)} px high, too small to read`);
+    const card = p.closest(".item,.node,.leaf,.pill,.ask,.panel,.verdict,.tag"); if (!card) continue; // text may not run into the padding of its own box
+    const c = card.getBoundingClientRect(), css = getComputedStyle(card);
+    if (r.left < c.left + parseFloat(css.paddingLeft) * s / 2 - 2 || r.right > c.right - parseFloat(css.paddingRight) * s / 2 + 2) found.push(`"${text}" touches the edge of its box`);
   }
   for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
     const a = shown[i], b = shown[j]; if (a.group === b.group && a.group !== document.body && !a.group.matches("svg")) continue;

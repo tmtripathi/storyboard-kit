@@ -39,6 +39,16 @@ class Mistakes(unittest.TestCase):
         (one(type="title", title="A", narration=[{"voice": "me"}]), '"text" is missing'),
         (one(type="title", title="A", narration=[{"text": "Hi", "audio": "my-voice/none.wav"}]), "no recording"),
         ({"format": "podcast", "scenes": [{"title": "A"}]}, 'needs "narration"'),
+        (one(type="title", title="A", hold="2"), '"hold" must be a plain number'),
+        (one(type="points", title="A", items=["a", "b"], cues="x"), '"cues" must be a list'),
+        (one(type="title", title=5), '"title" must be text'),
+        (one(type="gates3d", title="A", steps=["a", "b"], stop=7), "from 1 to 2"),
+        (one(type="table", title="A", columns=["a", "b"], rows=[["1", "2"]], highlight=9), "from 1 to 1"),
+        (one(type="title", title="A", narration=[{"text": "Hi", "tempo": "fast"}]), '"tempo" must be a plain number'),
+        (one(type="title", title="A", narration=[{"text": "Hi", "say": 5}]), '"say" must be text'),
+        ({**one(type="title", title="A"), "badge": 5}, '"badge" must be text'),
+        ({**one(type="title", title="A"), "lights": "false"}, '"lights" must be true or false'),
+        ({**one(type="title", title="A"), "fallback_voice": "am_micheal"}, 'Did you mean "am_michael"'),
     ]
 
     def test_messages(self):
@@ -46,6 +56,11 @@ class Mistakes(unittest.TestCase):
             with self.subTest(expected), self.assertRaises(board.BoardError) as e:
                 load(data)
             self.assertIn(expected, str(e.exception))
+
+    def test_shares_that_do_not_add_up_warn(self):
+        for values, wrong in (([63, 62], True), ([71, 21, 8], False), ([33.3, 33.3, 33.3], False)):
+            _, warnings = load(one(type="share", title="A", labels=["a", "b", "c"][:len(values)], values=values, unit="%"))
+            self.assertEqual(any("not 100%" in w for w in warnings), wrong, values)
 
     def test_unsourced_figures_warn(self):
         _, warnings = load({"scenes": [{"type": "number", "value": 5, "label": "x"}]})

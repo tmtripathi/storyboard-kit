@@ -94,8 +94,9 @@ def write_page(board, out, spoken, name, scale=1.0):
     style = PRESETS["styles"][board["style"]]
     names = board.get("speakers", {})
     people = list(dict.fromkeys(c["voice"] for c in clips))
+    lights = board.get("lights", board["style"] == "future")  # only "future" has light rays unless asked
     data = dict(width=w, height=h, scale=scale, total=total, scenes=scenes, captions=caps, theme=style["theme"], styleName=board["style"],
-                lights=bool(board.get("lights")), levels=levels if real else pretend_levels(clips, total),
+                lights=lights, levels=levels if real else pretend_levels(clips, total),
                 people=[dict(voice=v, name=names.get(v) or ("Host" if v == "me" else v.split("_")[-1].title())) for v in people],
                 turns=[dict(voice=c["voice"], start=round(c["start"], 2), end=round(c["start"] + c["dur"], 2)) for c in clips])
     custom = sorted({s["module"] for s in scenes if s["type"] == "custom"})
@@ -125,7 +126,7 @@ def write_page(board, out, spoken, name, scale=1.0):
 <link rel="icon" href="data:,"><link rel="stylesheet" href="kit.css"></head>
 <body style="width:{int(w * scale)}px;height:{int(h * scale)}px">
 <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="{total}" data-width="{int(w * scale)}" data-height="{int(h * scale)}" style="width:{int(w * scale)}px;height:{int(h * scale)}px">
-<div id="stage" class="stage {board['style']} {shape}" style="width:{w}px;height:{h}px;transform:scale({scale});--brandroom:{min(560, room):.0f}px;{theme}">
+<div id="stage" class="stage {board['style']} {shape}{'' if lights or board['style'] != 'future' else ' clean'}" style="width:{w}px;height:{h}px;transform:scale({scale});--brandroom:{min(560, room):.0f}px;{theme}">
 <div id="bg" data-layout-ignore></div><canvas id="gl" data-layout-ignore style="visibility:hidden"></canvas>
 <div id="film"></div><div id="sweep" data-layout-ignore></div>
 <div id="mark"><div id="brand">{e(board.get('brand', ''))}</div><div id="badge">{e(board.get('badge', ''))}</div></div><div id="clock"></div>
