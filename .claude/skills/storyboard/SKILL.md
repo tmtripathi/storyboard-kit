@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Turn a brief, notes or a document into a narrated explainer video (16:9) with this kit. Use when the user asks for a storyboard, explainer, animation, video or film about a topic.
+description: Turn a brief, notes or a document into a narrated explainer video (16:9) with this kit. Use when the user asks for a storyboard, explainer, animation, video or film about a topic. For a customer, client, employee or process journey, use the journey skill instead.
 ---
 1. Read `guides/storyboards.md` and `guides/craft.md`. For custody topics read `guides/custody-stories.md`. Skim `storyboards/settlement.json` as the model.
 2. From the brief, settle the audience, the one thing they should remember, and the length (default 90 seconds, `wide`; 30 to 60 seconds, `short`). List any fact you need and do not have. Ask for those in one message.
